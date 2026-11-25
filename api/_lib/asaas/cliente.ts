@@ -168,8 +168,11 @@ export interface AsaasLinhaDigitavel {
 export async function buscarClientePorDocumento(cpfCnpj: string): Promise<AsaasCustomer | null> {
   const doc = normalizarDocumento(cpfCnpj); // CNPJ pode ter letras (jul/2026)
   if (!doc) return null;
-  const r = await asaasFetch<{ data?: AsaasCustomer[] }>(`/customers?cpfCnpj=${doc}&limit=1`);
-  const c = r.data?.find((x) => !x.deleted) ?? null;
+  // O NZERP cria um 2º cadastro do mesmo CPF/CNPJ só para o Pix do orçamento, SEM aviso ao cliente
+  // (externalReference 'pix:<documento>', R22d do NZERP, 25/11/2026). A compra do site nunca usa esse:
+  // lê a lista toda do documento e pula o 'pix:'.
+  const r = await asaasFetch<{ data?: AsaasCustomer[] }>(`/customers?cpfCnpj=${doc}&limit=20`);
+  const c = r.data?.find((x) => !x.deleted && !String(x.externalReference || '').startsWith('pix:')) ?? null;
   return c;
 }
 
