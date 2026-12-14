@@ -55,6 +55,14 @@
   color: #f0c000;
 }
 
+/* Laranja, como a bolinha da ponta: o que sai fracionado (pátio zerado,
+   ponta no parceiro — o cliente não vê de quem). */
+.fracionado {
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.4);
+  color: #f59e0b;
+}
+
 .sob-encomenda {
   background: var(--bg-tertiary);
   border: 1px solid var(--border-strong);

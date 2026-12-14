@@ -10,10 +10,33 @@
 // e a Cledna regrava a lista inteira. Por isso cada pedaço carrega `lista_de` —
 // a tela apaga a bolinha quando a lista fica velha (ver PARCEIRO_DIAS_VALIDADE).
 //
-// SÓ ADMIN. A tabela não tem policy nenhuma: só a service role lê, e só os
-// handlers de admin chamam isto.
+// Os PEDAÇOS (metros, nome do parceiro, data da lista) são SÓ ADMIN. A tabela
+// não tem policy nenhuma: só a service role lê, no servidor. Para o cliente sai
+// uma coisa só, um sim/não: `fracionadoNoParceiro` — "Disponível no fracionado"
+// no lugar de "Sob encomenda" (João, 14/12/2026), sem metragem e sem o nome.
+//
+// Desde 14/12/2026 quem cuida da lista é a Danila (NZERP, DANILA.md §4b).
 
 import type { Db } from './papel.js';
+
+/** Depois disso a lista do parceiro é palpite. Igual à de src/pages/Loja/EstoqueDots.tsx. */
+export const PARCEIRO_DIAS_VALIDADE = 30;
+/** Pedaço menor que isso não cobre nem um tanque de moto: não conta como disponível. */
+export const PECA_MINIMA_M = 1;
+
+/**
+ * Dá para vender fracionado pelo parceiro: algum pedaço ABERTO de pelo menos
+ * PECA_MINIMA_M numa lista de até PARCEIRO_DIAS_VALIDADE dias. Rolo FECHADO não
+ * conta — é o rolo inteiro do parceiro (Speed 17–18 m), não ponta. Mesma régua
+ * da ação de moto (promoMotoDados.ts).
+ */
+export function fracionadoNoParceiro(parceiros: EstoqueParceiro[] | undefined, hoje = new Date()): boolean {
+  if (!parceiros?.length) return false;
+  const limite = new Date(hoje.getTime() - PARCEIRO_DIAS_VALIDADE * 86_400_000).toISOString().slice(0, 10);
+  return parceiros.some(
+    (p) => p.listaDe >= limite && p.pecas.some((x) => x.status === 'aberto' && x.metros >= PECA_MINIMA_M)
+  );
+}
 
 export interface PecaParceiro {
   metros: number;

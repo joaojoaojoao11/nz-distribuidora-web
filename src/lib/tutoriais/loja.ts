@@ -147,7 +147,7 @@ export const TUTORIAIS_LOJA: Tutorial[] = [
       {
         titulo: 'Disponibilidade e prazo',
         texto:
-          'O selo mostra **Pronta entrega · SP**, **Últimas unidades** ou **Sob encomenda**; alguns tipos de conta veem também os metros e rolos em estoque. Em **Prazo de entrega**, digite o CEP para ver os prazos em dias úteis.',
+          'O selo mostra **Pronta entrega · SP**, **Últimas unidades**, **Disponível no fracionado** (vendido por metro) ou **Sob encomenda**; alguns tipos de conta veem também os metros e rolos em estoque. Em **Prazo de entrega**, digite o CEP para ver os prazos em dias úteis.',
         cena: {
           tipo: 'linhaTempo',
           marcos: [

@@ -52,6 +52,11 @@ interface Resposta {
   erpSku?: string;
   /** Só admin: pedaços no estoque do parceiro (a bolinha vermelha). */
   parceiros?: EstoqueParceiro[];
+  /**
+   * Todos: pátio zerado, mas o parceiro tem ponta — "Disponível no
+   * fracionado" no lugar de "Sob encomenda" (João, 14/12/2026).
+   */
+  fracionado?: boolean;
 }
 
 const ROTULO: Record<Nivel, string> = {
@@ -149,9 +154,15 @@ export default function Disponibilidade({
         )}
       </h2>
 
-      <span className={`${styles.badge} ${styles[nivel]}`}>
-        {peca && nivel === 'sob-encomenda' ? 'Pré-venda' : peca && nivel === 'pronta-entrega' ? 'Pronta entrega' : ROTULO[nivel]}
-      </span>
+      {!peca && nivel === 'sob-encomenda' && dados.fracionado ? (
+        <span className={`${styles.badge} ${styles.fracionado}`} title="Vendido por metro">
+          Disponível no fracionado
+        </span>
+      ) : (
+        <span className={`${styles.badge} ${styles[nivel]}`}>
+          {peca && nivel === 'sob-encomenda' ? 'Pré-venda' : peca && nivel === 'pronta-entrega' ? 'Pronta entrega' : ROTULO[nivel]}
+        </span>
+      )}
       {dados.rotuloErp && (
         <span
           className={`${styles.badge} ${dados.rotuloErp === 'ESTOQUE' ? styles['pronta-entrega'] : styles['sob-encomenda']}`}

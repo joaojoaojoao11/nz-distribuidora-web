@@ -11,6 +11,8 @@
 //   admin              → tudo acima + os rótulos do ERP (ESTOQUE/DROP) + LPNs,
 //                        localização física — lidos AO VIVO no ERP — e os
 //                        pedaços no estoque do parceiro (estoque_parceiro).
+// Todos os papéis recebem `fracionado: true` quando o pátio está zerado e o
+// parceiro tem ponta (só o sim, sem metros nem nome — João, 14/12/2026).
 //
 // NENHUM papel vê preço aqui — preço é /api/nz/precos, com a mesma régua.
 //
@@ -21,7 +23,7 @@ import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { createClient } from '@supabase/supabase-js';
 import { resolverPapel, type Papel } from '../papel.js';
 import { carregarVisibilidade, papelDePreco } from '../precos/regraAcesso.js';
-import { lerEstoqueParceiro, type EstoqueParceiro } from '../estoqueParceiro.js';
+import { fracionadoNoParceiro, lerEstoqueParceiro, type EstoqueParceiro } from '../estoqueParceiro.js';
 import { estaAgendado } from '../loja/visibilidade.js';
 
 type Nivel = 'pronta-entrega' | 'ultimas-unidades' | 'sob-encomenda';
@@ -97,7 +99,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         .in('sku', skus)
     : { data: [] };
   const espelhoPorSku = new Map(((espelhoData ?? []) as unknown as Espelho[]).map((e) => [e.sku, e]));
-  const parceiroPorSku = papel === 'admin' ? await lerEstoqueParceiro(site, skus) : new Map<string, EstoqueParceiro[]>();
+  // Lido para todos: o cliente recebe só o sim/não do "Disponível no
+  // fracionado"; os pedaços (metros, nome, data) continuam só do admin.
+  const parceiroPorSku = await lerEstoqueParceiro(site, skus);
 
   const { data: cfg } = await site
     .from('loja_config')
@@ -144,6 +148,10 @@ async function montar(
     disponibilidade: nivel,
     atualizadoEm: e.sincronizado_em,
   };
+  // Sem saldo no pátio, mas com ponta no parceiro: a tela troca "Sob
+  // encomenda" por "Disponível no fracionado" (João, 14/12/2026). Só o sim —
+  // nada de metros nem do nome do parceiro para quem não é admin.
+  if (nivel === 'sob-encomenda' && e.ativo && fracionadoNoParceiro(parceiros)) r.fracionado = true;
 
   // --- nível 2: quem o tipo de acesso permite (padrão: lojista/revendedor) e admin.
   if (detalhado) {

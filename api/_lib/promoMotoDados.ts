@@ -19,12 +19,10 @@
 
 import { createClient } from '@supabase/supabase-js';
 import type { Db } from './papel.js';
+// A mesma régua do "Disponível no fracionado" da página do produto.
+import { PARCEIRO_DIAS_VALIDADE, PECA_MINIMA_M } from './estoqueParceiro.js';
 
 const PASTA_MOTOS = '/assets/images/shop/motos/';
-/** Igual à de src/pages/Loja/EstoqueDots.tsx. */
-const PARCEIRO_DIAS_VALIDADE = 30;
-/** Abaixo disso não cobre nem um tanque: não vale anunciar. */
-const PECA_MINIMA_M = 1;
 /** A lista muda com venda de ponta (sync diário) ou lista nova do parceiro. */
 const VALIDADE_CACHE_MS = 5 * 60 * 1000;
 
