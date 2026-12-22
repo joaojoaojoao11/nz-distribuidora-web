@@ -178,7 +178,8 @@ export function fichaDoRolo(item: ShopItem): ShopSpec[] {
     linhas.push({ label: 'Largura do rolo', value: `${nf.format(item.larguraM)} m` });
   }
   if (item.metragemPadrao && item.metragemPadrao > 0) {
-    const areaM2 = (item.unidadeVenda ?? '').toUpperCase() === 'M2';
+    // NZFILM está em M2 no ERP, mas os 30 são metros lineares (rolo de 1,52 x 30 m).
+    const areaM2 = (item.unidadeVenda ?? '').toUpperCase() === 'M2' && item.vertical !== 'FILM';
     linhas.push(
       areaM2
         ? { label: 'Área do rolo', value: `${nf.format(item.metragemPadrao)} m²` }
