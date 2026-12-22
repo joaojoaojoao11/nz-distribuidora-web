@@ -59,6 +59,14 @@ export function buildNavItems(contagens: { shDecor: number; etherna: number; imp
         { label: 'Imprimax DecorMax', to: '/decor/imprimax', hint: `${contagens.imprimax} padrões` },
       ],
     },
+    {
+      label: 'NZFILM',
+      to: '/film',
+      children: [
+        { label: 'Prism Ceramic', to: '/film#prism' },
+        { label: 'Carbon Sense', to: '/film#carbon' },
+      ],
+    },
     { label: 'Coleção NZPPF 2026', to: '/colecao' },
     { label: 'Empresa', to: '/sobre' },
     { label: 'Blog', to: '/blog' },

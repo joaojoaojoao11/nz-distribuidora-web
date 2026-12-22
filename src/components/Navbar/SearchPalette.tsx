@@ -51,6 +51,7 @@ const STATIC_PAGES: SearchItem[] = [
   { label: 'Catálogo SH Decor', sublabel: '55 padrões de vinil decorativo', group: 'NZDECOR', path: '/decor/sh', keywords: 'sh decor catalogo padroes' },
   { label: 'Catálogo Etherna Decor', sublabel: '159 padrões de vinil adesivo', group: 'NZDECOR', path: '/decor/etherna', keywords: 'etherna catalogo padroes' },
   { label: 'Catálogo Imprimax DecorMax', sublabel: '129 padrões de vinil adesivo', group: 'NZDECOR', path: '/decor/imprimax', keywords: 'imprimax decormax decor max gold catalogo padroes' },
+  { label: 'NZFILM', sublabel: 'Película para vidros', group: 'PÁGINA', path: '/film', keywords: 'film insulfilm pelicula vidro nano ceramica carbono prism carbon sense g5 g20 g35' },
   { label: 'Empresa', sublabel: 'Quem é a NZ Group', group: 'PÁGINA', path: '/sobre', keywords: 'sobre historia nz group' },
   { label: 'Blog', sublabel: 'Conteúdo e novidades', group: 'PÁGINA', path: '/blog', keywords: 'blog artigos noticias' },
   { label: 'Encontre um Aplicador', sublabel: 'Rede credenciada NZ', group: 'PÁGINA', path: '/encontre-aplicador', keywords: 'aplicador instalador credenciado' },
@@ -59,7 +60,7 @@ const STATIC_PAGES: SearchItem[] = [
 ];
 
 const QUICK_LINKS = STATIC_PAGES.filter((p) =>
-  ['/loja', '/ppf', '/wrap', '/sign', '/decor', '/encontre-aplicador'].includes(p.path)
+  ['/loja', '/ppf', '/wrap', '/sign', '/decor', '/film', '/encontre-aplicador'].includes(p.path)
 );
 
 const MAX_PAGES = 3;

@@ -13,7 +13,7 @@
 //                     linha comercial, que é o que resolve perfil de embalagem
 //                     e rótulo na loja.
 
-export type VerticalErp = 'PPF' | 'WRAP' | 'SIGN' | 'DECOR';
+export type VerticalErp = 'PPF' | 'WRAP' | 'SIGN' | 'DECOR' | 'FILM';
 
 export interface ErpSkuBasico {
   sku: string;
@@ -69,7 +69,9 @@ export function verticalDeCategoria(categoria: string | null | undefined, marca?
   if (c.startsWith('PPF')) return 'PPF';
   if (c.startsWith('DECORATIVO')) return 'DECOR';
   if (c === 'COMUNICAÇÃO VISUAL' || c === 'COMUNICACAO VISUAL') return 'SIGN';
-  if (c === 'FILM') return 'SIGN';
+  // FILM e' a categoria da pelicula de vidro. A da casa (marca NZ) tem vertical
+  // propria, /film, desde 21/12/2026; a de terceiro continua na NZSIGN.
+  if (c === 'FILM') return (marca ?? '').trim().toUpperCase() === 'NZ' ? 'FILM' : 'SIGN';
   if (c === 'ENVELOPAMENTO') return 'WRAP';
   // DIVERSOS, ferramentas, vazio: cai pela marca.
   const m = (marca ?? '').trim().toUpperCase();
@@ -102,6 +104,7 @@ export type LinhaErp =
   | 'next'
   | 'avery-adpro'
   | 'nz-farol'
+  | 'nzfilm'
   | 'vestuario'
   | 'diversos';
 
@@ -124,6 +127,7 @@ export const LINHA_LABEL: Record<LinhaErp, string> = {
   next: 'SHNext PPF',
   'avery-adpro': 'Avery AD Pro',
   'nz-farol': 'NZ Película de Farol',
+  nzfilm: 'NZFILM',
   // Camisetas NZPPF (categoria VESTUÁRIO no ERP). O perfil de frete próprio
   // (envelope, dias de produção) é ligado a esta linha em Admin → Logística.
   vestuario: 'Coleção NZPPF 2026',
@@ -167,6 +171,7 @@ export function linhaDeMarca(row: ErpSkuBasico): { linha: LinhaErp; brandKey: Br
     if (cat === 'PPF FUME' || /FAROL|HEADLIGHT/.test((row.nome ?? '').toUpperCase())) {
       return { linha: 'nz-farol', brandKey: 'nz', marcaExibicao: 'NZ' };
     }
+    if (cat === 'FILM') return { linha: 'nzfilm', brandKey: 'nz', marcaExibicao: 'NZFILM' };
     if (cat.startsWith('PPF')) return { linha: 'ppf', brandKey: 'nz', marcaExibicao: 'NZPPF' };
     return { linha: 'diversos', brandKey: 'nz', marcaExibicao: 'NZ' };
   }
@@ -212,6 +217,8 @@ export function aplicacoesDeVertical(v: VerticalErp): ('automotivo' | 'arquiteto
  *
  * IMPRIMAX nasce OCULTO: padrão decorativo sem a foto do próprio padrão não vai
  * à loja (decisão de 31/10/2026). Sai do oculto quando a foto é cadastrada.
+ *
+ * NZFILM nasce OCULTO: só vai ao ar tonalidade com foto e texto (21/12/2026).
  * `oculto_manual` vai nos dois ramos: o insert é em lote e chave ausente numa
  * linha vira NULL na outra (coluna NOT NULL derruba o lote inteiro).
  */
@@ -251,11 +258,12 @@ export function produtoAutoDeSku(row: ErpSkuBasico) {
     linha_key: linha,
     linha_label: LINHA_LABEL[linha],
     vertical,
-    kind: vertical === 'DECOR' ? ('padrao' as const) : ('cor' as const),
+    // Tonalidade de vidro não é cor: fica fora do filtro de cor e da Lente.
+    kind: vertical === 'DECOR' ? ('padrao' as const) : vertical === 'FILM' ? ('linha' as const) : ('cor' as const),
     aplicacoes: aplicacoesDeVertical(vertical),
     codigo: row.sku,
     publicado: true,
-    oculto_manual: linha === 'imprimax',
+    oculto_manual: linha === 'imprimax' || linha === 'nzfilm',
     origem: 'erp-auto' as const,
     fonte_original: 'erp',
   };

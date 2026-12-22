@@ -45,6 +45,7 @@ const FlowGloss = lazy(() => import('./pages/Ppf/FlowGloss'));
 const CoreGloss = lazy(() => import('./pages/Ppf/CoreGloss'));
 const Headlight = lazy(() => import('./pages/Ppf/Headlight'));
 const Windshield = lazy(() => import('./pages/Ppf/Windshield'));
+const Film = lazy(() => import('./pages/Film/Film'));
 const Wrap = lazy(() => import('./pages/Wrap/Wrap'));
 const AcaoMotos = lazy(() => import('./pages/Motos/AcaoMotos'));
 const NzwrapPremium = lazy(() => import('./pages/Wrap/WrapProducts').then(m => ({ default: m.NzwrapPremium })));
@@ -262,6 +263,7 @@ function App() {
                   <Route path="/ppf/core-gloss" element={<CoreGloss />} />
                   <Route path="/ppf/headlight" element={<Headlight />} />
                   <Route path="/ppf/windshield" element={<Windshield />} />
+                  <Route path="/film" element={<Film />} />
                   <Route path="/wrap" element={<Wrap />} />
                   <Route path="/wrap/motos" element={<AcaoMotos />} />
                   {/* NZWRAP Premium fora do site por enquanto (01/11/2026): as duas rotas voltam para o /wrap. */}

@@ -14,6 +14,7 @@ const VERTICAL_PATH: Record<ShopItem['vertical'], string> = {
   WRAP: '/wrap',
   SIGN: '/sign',
   DECOR: '/decor',
+  FILM: '/film',
 };
 
 export function buildShopItemSchema(item: ShopItem): string {

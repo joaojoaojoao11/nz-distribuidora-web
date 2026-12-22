@@ -133,6 +133,11 @@
   max-width: 72px;
 }
 
+/* O SVG do NZFILM não tem margem em volta, então a mesma altura de letra pede menos largura. */
+.navLogoNzfilm {
+  max-width: 56px;
+}
+
 .navLink:hover .navLogoNzsign {
   filter: brightness(1.15) contrast(1.15);
 }
@@ -556,6 +561,11 @@
 /* 1200–1299px (notebook de 1280): ainda mais justo, e a margem lateral da barra
    cai para o mínimo. */
 @media (min-width: 1200px) and (max-width: 1299px) {
+  /* Com o NZFILM são cinco marcas na barra: o logo NZ já leva para a Home. */
+  .navLinkHome {
+    display: none;
+  }
+
   .navContainer {
     padding-left: 1rem;
     padding-right: 1rem;

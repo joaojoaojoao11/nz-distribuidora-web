@@ -63,7 +63,7 @@ export interface FotoDaLinha {
  * dele. A lista é curta e explícita de propósito: é uma afirmação sobre o
  * negócio, não algo para inferir de um prefixo.
  */
-const MARCAS_PROPRIAS = new Set(['nzppf', 'nzwrap']);
+const MARCAS_PROPRIAS = new Set(['nzppf', 'nzwrap', 'nzfilm']);
 
 export interface FichaDoProduto {
   /**

@@ -33,6 +33,7 @@ export default function Footer() {
               <li><Link to="/loja">Loja — Catálogo Completo</Link></li>
               <li><Link to="/ppf">Linha NZ PPF</Link></li>
               <li><Link to="/wrap">Envelopamento</Link></li>
+              <li><Link to="/film">Película para Vidros</Link></li>
               <li><Link to="/sign">Comunicação Visual</Link></li>
               <li><Link to="/decor">Decoração</Link></li>
             </ul>

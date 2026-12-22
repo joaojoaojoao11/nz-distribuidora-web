@@ -124,7 +124,7 @@ export default function Navbar() {
 
         {/* Desktop links + Mobile overlay */}
         <div className={`${styles.links} ${isOpen ? styles.linksOpen : ''}`}>
-          <Link to="/" className={`${styles.navLink} ${location.pathname === '/' ? styles.navLinkActive : ''}`} onClick={closeMenu}>Home</Link>
+          <Link to="/" className={`${styles.navLink} ${styles.navLinkHome} ${location.pathname === '/' ? styles.navLinkActive : ''}`} onClick={closeMenu}>Home</Link>
           <Link
             to="/loja"
             className={`${styles.navLink} ${styles.navLinkShop} ${location.pathname.startsWith('/loja') ? styles.navLinkShopActive : ''}`}
@@ -237,6 +237,9 @@ export default function Navbar() {
               </Link>
             </div>
           </div>
+          <Link to="/film" className={`${styles.navLink} ${location.pathname === '/film' ? styles.navLinkActive : ''}`} onClick={closeMenu}>
+            <img src="/assets/logos/nzfilm/logo-nzfilm-branco.svg" alt="Linha NZFILM" className={`${styles.navLogo} ${styles.navLogoNzfilm}`} />
+          </Link>
           <Link to="/colecao" className={`${styles.navLink} ${location.pathname === '/colecao' ? styles.navLinkActive : ''}`} onClick={closeMenu}>
             COLEÇÃO
             <span className={styles.navNovo} aria-hidden="true" />

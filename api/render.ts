@@ -42,6 +42,7 @@ const crumbLabels: Record<string, string> = {
   '/wrap': 'Envelopamento',
   '/sign': 'NZSIGN',
   '/decor': 'NZDECOR',
+  '/film': 'NZFILM',
   '/blog': 'Blog',
   '/decor/sh': 'SH Decor',
   '/decor/etherna': 'Etherna Decor',
@@ -66,7 +67,7 @@ const crumbLabels: Record<string, string> = {
 // Páginas de listagem que merecem CollectionPage (institucionais ficam só com breadcrumb)
 const catalogPaths = new Set([
   '/loja',
-  '/ppf', '/wrap', '/sign', '/decor', '/decor/sh', '/decor/etherna', '/decor/imprimax', '/blog',
+  '/ppf', '/wrap', '/sign', '/film', '/decor', '/decor/sh', '/decor/etherna', '/decor/imprimax', '/blog',
   '/wrap/nzwrap-premium', '/wrap/sh-colors', '/wrap/oracal-970ra', '/sign/oracal-651',
   '/wrap/oracal-670ra', '/wrap/metamark-mcx', '/sign/metamark-7-series',
   '/colecao',

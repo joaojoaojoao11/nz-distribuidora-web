@@ -94,6 +94,11 @@ export const routeMeta: Record<string, RouteMeta> = {
       ? 'Distribuição Avery Dennison para comunicação visual no Brasil. Vinis calandrados MPI, sobrelaminados DOL, ETCHMARK, refletivos e filmes para vidros.'
       : 'Distribuição Metamark MD-80 (impressão digital branca brilho e fosco, adesivo cinza blockout), vinil de recorte Metamark 7 Series e Oracal 651 em 62 cores. Vinis para comunicação visual profissional no Brasil, com garantia de fábrica.',
   },
+  '/film': {
+    title: 'NZFILM — Película Automotiva Nano Cerâmica e Carbono',
+    description: 'NZFILM é a película para vidros da NZ: Prism Ceramic, nano cerâmica, e Carbon Sense, carbono. Tonalidades G5, G20 e G35, em rolo ou por metro.',
+    image: 'https://www.nzgroup.com.br/assets/images/nzfilm/og-nzfilm.jpg',
+  },
   '/decor': {
     title: 'NZDECOR — Envelopamento Decorativo Técnico | NZ Group',
     description: 'Vinil decorativo profissional: antibacteriano, antifúngico, resistente a chamas. SH Decor + Etherna Decor + Imprimax DecorMax + consultoria técnica.',

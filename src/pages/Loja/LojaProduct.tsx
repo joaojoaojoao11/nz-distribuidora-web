@@ -41,6 +41,7 @@ const VERTICAL_PATH: Record<string, string> = {
   WRAP: '/wrap',
   SIGN: '/sign',
   DECOR: '/decor',
+  FILM: '/film',
 };
 
 function mensagemOrcamento(item: ShopItem): string {

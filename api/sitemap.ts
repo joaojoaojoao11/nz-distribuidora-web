@@ -43,6 +43,7 @@ export default async function handler(_req: Request) {
     '/colecao',
     '/sign/metamark-7-series',
     '/sign',
+    '/film',
     '/decor',
     '/decor/sh',
     '/decor/etherna',

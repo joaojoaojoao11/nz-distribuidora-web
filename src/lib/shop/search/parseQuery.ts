@@ -158,6 +158,13 @@ const LINE_SYNONYMS: Record<string, LineKey> = {
   farol: 'nz-farol',
   'pelicula de farol': 'nz-farol',
   headlight: 'nz-farol',
+  nzfilm: 'nzfilm',
+  'nz film': 'nzfilm',
+  insulfilm: 'nzfilm',
+  'pelicula de vidro': 'nzfilm',
+  'nano ceramica': 'nzfilm',
+  'prism ceramic': 'nzfilm',
+  'carbon sense': 'nzfilm',
   // Coleção NZPPF 2026 (camisetas). "colecao" sozinho fica de fora: a loja
   // também fala em coleção de cores.
   camiseta: 'vestuario',

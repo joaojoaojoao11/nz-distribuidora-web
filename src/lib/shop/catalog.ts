@@ -116,6 +116,7 @@ export const VERTICAL_LABEL: Record<Vertical, string> = {
   WRAP: 'NZWRAP',
   SIGN: 'NZSIGN',
   DECOR: 'NZDECOR',
+  FILM: 'NZFILM',
 };
 
-export const VERTICAL_ORDER: Vertical[] = ['WRAP', 'DECOR', 'SIGN', 'PPF'];
+export const VERTICAL_ORDER: Vertical[] = ['WRAP', 'DECOR', 'SIGN', 'PPF', 'FILM'];

@@ -14,8 +14,8 @@ import type { FinishId } from './finish/tree';
 import type { PatternFamilyId } from './pattern/taxonomy';
 import type { BrandKeyErp, LinhaErp } from './erp/mapa';
 
-/** As 4 linhas de negócio da NZ, espelhando as rotas /ppf /wrap /sign /decor. */
-export type Vertical = 'PPF' | 'WRAP' | 'SIGN' | 'DECOR';
+/** As 5 linhas de negócio da NZ, espelhando as rotas /ppf /wrap /sign /decor /film. */
+export type Vertical = 'PPF' | 'WRAP' | 'SIGN' | 'DECOR' | 'FILM';
 
 /**
  * O que o item é, do ponto de vista de quem procura:

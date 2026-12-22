@@ -26,7 +26,7 @@ export default function Showcase() {
         >
           <motion.span className={styles.eyebrow} variants={blurReveal}>NOSSAS VERTICAIS</motion.span>
           <motion.h2 className={styles.title} variants={blurReveal}>
-            Quatro linhas. <span className={styles.gold}>Uma missão.</span>
+            Cinco linhas. <span className={styles.gold}>Uma missão.</span>
           </motion.h2>
         </motion.div>
 
@@ -97,6 +97,24 @@ export default function Showcase() {
               <span className={styles.splitSub}>ENVELOPAMENTO ARQUITETÔNICO</span>
               <p className={styles.splitDesc}>
                 Vinil decorativo técnico para móveis, paredes e superfícies. Mais de 340 padrões SH Decor, Etherna Decor e Imprimax DecorMax em catálogo.
+              </p>
+              <span className={styles.splitCta}>
+                EXPLORAR
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </span>
+            </div>
+          </Link>
+
+          <Link to="/film" className={`${styles.splitCard} ${styles.splitCardInteiro}`}>
+            <div className={styles.splitImageWrapper}>
+              <img src="/assets/images/nzfilm/prism.webp" alt="NZFILM" className={styles.splitImage} loading="lazy" decoding="async" />
+              <div className={styles.splitOverlay} />
+            </div>
+            <div className={styles.splitContent}>
+              <img src="/assets/logos/nzfilm/logo-nzfilm-branco.svg" alt="NZFILM" className={`${styles.splitLogo} ${styles.splitLogoWide}`} loading="lazy" decoding="async" />
+              <span className={styles.splitSub}>PELÍCULA PARA VIDROS</span>
+              <p className={styles.splitDesc}>
+                Nano cerâmica e carbono para o vidro do carro. Duas tecnologias, três tonalidades, em rolo ou por metro.
               </p>
               <span className={styles.splitCta}>
                 EXPLORAR

@@ -39,7 +39,7 @@ interface Produto {
   marca_exibicao: string | null;
   linha_key: string;
   linha_label: string | null;
-  vertical: 'PPF' | 'WRAP' | 'SIGN' | 'DECOR';
+  vertical: 'PPF' | 'WRAP' | 'SIGN' | 'DECOR' | 'FILM';
   kind: 'cor' | 'padrao' | 'linha' | 'vestuario';
   codigo: string | null;
   imagem: string | null;
@@ -587,6 +587,7 @@ export default function AdminProdutoEditor() {
                       <option value="WRAP">NZWRAP</option>
                       <option value="DECOR">NZDECOR</option>
                       <option value="SIGN">NZSIGN</option>
+                      <option value="FILM">NZFILM</option>
                       <option value="PPF">NZPPF</option>
                     </select>
                   </div>
