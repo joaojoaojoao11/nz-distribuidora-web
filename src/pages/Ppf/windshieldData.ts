@@ -21,9 +21,9 @@ export const tabelaTecnica = [
 ];
 
 export const benchmarkData = [
-  { metric: 'Transparência Óptica', desc: 'Clareza visual e ausência de distorção', nz: [99.5, 99.2, 98.8], mercado: [96.0, 91.0, 85.0] },
-  { metric: 'Absorção de Impacto', desc: 'Energia cinética dissipada pela película (vs vidro nu)', nz: [99.0, 97.5, 95.0], mercado: [82.0, 70.0, 58.0] },
-  { metric: 'Resistência UV', desc: 'Estabilidade química sob radiação solar contínua', nz: [99.2, 97.8, 95.5], mercado: [94.0, 82.0, 68.0] }
+  { metric: 'Transparência Óptica', desc: 'Clareza visual e ausência de distorção', nz: [99.5, 99.2], mercado: [96.0, 91.0] },
+  { metric: 'Absorção de Impacto', desc: 'Energia cinética dissipada pela película (vs vidro nu)', nz: [99.0, 97.5], mercado: [82.0, 70.0] },
+  { metric: 'Resistência UV', desc: 'Estabilidade química sob radiação solar contínua', nz: [99.2, 97.8], mercado: [94.0, 82.0] }
 ];
 
 export const diferenciais = [

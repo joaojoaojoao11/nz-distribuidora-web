@@ -184,28 +184,28 @@ const rawProductLines: ProductLine[] = [
     slug: 'flow-gloss',
     title: 'NZ PPF FLOW GLOSS',
     shortName: 'FLOW',
-    subtitle: 'TPU Técnico G2 185µ · 7 anos',
+    subtitle: 'TPU Técnico G2 190µ · 7 anos',
     sectionTitle: 'A Nova Geração do PPF Intermediário',
     bodyParagraphs: [
       'Nova formulação G2: TPU técnico de 2ª geração com top coat nano-hidrofóbico. Não resseca, não trinca e regenera micro-riscos mais rápido.',
-      '185µ — dez micras a mais que a geração anterior — para absorver pedra, areia e detrito da via antes da pintura. Sete anos de garantia de fábrica.'
+      '190µ — quinze micras a mais que a geração anterior — para absorver pedra, areia e detrito da via antes da pintura. Sete anos de garantia de fábrica.'
     ],
     closingTagline: 'INTERMEDIÁRIO DE PERFORMANCE',
     closingLine: 'Mais corpo, mais proteção e 7 anos de garantia.',
     image: '/assets/images/ppf/galeria/flow/nzppf-flow-clear-gloss-1-carro.jpg',
-    thickness: '185μ',
+    thickness: '190μ',
     warranty: '7 ANOS',
     accent: '#d11e1e',
     tone: 'red',
     highlights: [
-      { label: 'Espessura', value: '185 µ' },
+      { label: 'Espessura', value: '190 µ' },
       { label: 'Material', value: 'TPU Técnico G2' },
       { label: 'Top Coat', value: 'Nano-Hidrofóbico G2' },
       { label: 'Garantia', value: '7 anos' }
     ],
     architecture: [
       { num: '01', title: 'Top Coat Nano-Hidrofóbico G2', desc: 'Repele água e sujeira.',          icon: ICON.repelencia },
-      { num: '02', title: 'TPU Técnico G2 185μ',          desc: 'Mais impacto e estabilidade UV.', icon: ICON.escudoVazio },
+      { num: '02', title: 'TPU Técnico G2 190μ',          desc: 'Mais impacto e estabilidade UV.', icon: ICON.escudoVazio },
       { num: '03', title: 'Regeneração Acelerada',        desc: 'Auto-cura mais rápida.',          icon: ICON.regeneracao },
       { num: '04', title: 'Adesivo de Alta Conformação',  desc: 'Curvas complexas, remoção limpa.', icon: ICON.presente }
     ],
@@ -428,7 +428,7 @@ const rawBenchmarkLines: BenchmarkLine[] = [
     highlight: 'Híbrido 80/20. Durabilidade na entrada.'
   },
   {
-    id: 'flow', name: 'FLOW', thickness: '185μ', warranty: '7 Anos', accent: '#d11e1e',
+    id: 'flow', name: 'FLOW', thickness: '190μ', warranty: '7 Anos', accent: '#d11e1e',
     metrics: [
       { label: 'Brilho', value: 85 },
       { label: 'Durabilidade', value: 75 },

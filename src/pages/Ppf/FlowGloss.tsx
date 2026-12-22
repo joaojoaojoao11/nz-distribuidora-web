@@ -137,12 +137,12 @@ export default function FlowGloss() {
             <motion.div className={styles.manifestoText} variants={blurReveal}>
               <h2 className={styles.sectionTitle}>A nova geração do PPF intermediário</h2>
               <p>O <strong>NZPPF FLOW GLOSS</strong> foi reformulado. A linha estreia o <strong>TPU Técnico G2</strong> — uma base de segunda geração — somado a um novo top coat nano-hidrofóbico. Não é a mesma película com outro rótulo: mudou a química e mudou o corpo do filme.</p>
-              <p>A espessura subiu de 175 para <strong>185 micras</strong>: dez micras a mais de material para absorver pedra, areia e detrito da via antes que cheguem à pintura. E o ganho não parou no volume — a nova base tem estabilidade dimensional e resistência a UV maiores, e o top coat G2 repele água e sujeira com mais eficiência que a formulação anterior.</p>
+              <p>A espessura subiu de 175 para <strong>190 micras</strong>: quinze micras a mais de material para absorver pedra, areia e detrito da via antes que cheguem à pintura. E o ganho não parou no volume — a nova base tem estabilidade dimensional e resistência a UV maiores, e o top coat G2 repele água e sujeira com mais eficiência que a formulação anterior.</p>
               <p>Muito acima de qualquer PU comum, o TPU G2 não resseca, não trinca e regenera micro-riscos com mais rapidez. Foi justamente esse conjunto que permitiu à NZ <strong>estender a garantia de fábrica para 7 anos</strong>.</p>
             </motion.div>
             <motion.div className={styles.manifestoHighlight} variants={slideFromRight}>
               <div className={styles.highlightQuote}>
-                <p>A Flow deixou de ser a escolha de entrada e virou a linha intermediária de performance da NZPPF: <strong>185 micras</strong> de corpo com a química da nova geração. Garantia certificada estrutural de <strong>7 ANOS</strong> pela NZ.</p>
+                <p>A Flow deixou de ser a escolha de entrada e virou a linha intermediária de performance da NZPPF: <strong>190 micras</strong> de corpo com a química da nova geração. Garantia certificada estrutural de <strong>7 ANOS</strong> pela NZ.</p>
               </div>
             </motion.div>
           </div>

@@ -42,13 +42,13 @@ export const ppfLines: Record<string, PpfLine> = {
   '/ppf/flow-gloss': {
     path: '/ppf/flow-gloss',
     name: 'NZPPF Flow Gloss',
-    micras: 185,
+    micras: 190,
     garantiaAnos: 7,
-    description: 'PPF intermediário de performance: 185 micras com a nova formulação G2 (TPU de 2ª geração e top coat nano-hidrofóbico) e 7 anos de garantia.',
+    description: 'PPF intermediário de performance: 190 micras com a nova formulação G2 (TPU de 2ª geração e top coat nano-hidrofóbico) e 7 anos de garantia.',
     faq: [
-      { question: 'Qual a espessura e a garantia do NZPPF Flow Gloss?', answer: 'O Flow Gloss passou a ter 185 micras de espessura e, com a nova formulação G2, 7 anos de garantia registrada em apólice.' },
-      { question: 'O que mudou na nova formulação do Flow Gloss?', answer: 'A linha ganhou dez micras a mais de corpo, subindo de 175 para 185 micras, e estreou o TPU Técnico G2 com um novo top coat nano-hidrofóbico: mais absorção de impacto, mais estabilidade sob UV, repelência reforçada e auto-cura mais rápida de micro-riscos. Foi esse conjunto que permitiu estender a garantia de 4 para 7 anos.' },
-      { question: 'Para quem é o Flow Gloss?', answer: 'É a linha intermediária de performance da NZPPF: para quem quer durabilidade real de longo prazo em um filme de 185 micras, bem acima da Core e logo abaixo dos 190 micras das linhas Prime e Luxury.' },
+      { question: 'Qual a espessura e a garantia do NZPPF Flow Gloss?', answer: 'O Flow Gloss passou a ter 190 micras de espessura e, com a nova formulação G2, 7 anos de garantia registrada em apólice.' },
+      { question: 'O que mudou na nova formulação do Flow Gloss?', answer: 'A linha ganhou quinze micras a mais de corpo, subindo de 175 para 190 micras, e estreou o TPU Técnico G2 com um novo top coat nano-hidrofóbico: mais absorção de impacto, mais estabilidade sob UV, repelência reforçada e auto-cura mais rápida de micro-riscos. Foi esse conjunto que permitiu estender a garantia de 4 para 7 anos.' },
+      { question: 'Para quem é o Flow Gloss?', answer: 'É a linha intermediária de performance da NZPPF: para quem quer durabilidade real de longo prazo em um filme de 190 micras, bem acima da Core e com a mesma espessura das linhas Prime e Luxury.' },
       { question: 'O Flow Gloss amarela com o tempo?', answer: 'Não dentro do prazo de garantia: o TPU G2 resiste a UV e oxidação por 7 anos com manutenção adequada.' },
       { question: 'Como ativar a garantia do Flow Gloss?', answer: 'A aplicação por instalador credenciado NZ gera a apólice oficial com QR code — sem ela, não há garantia de fábrica.' },
     ],

@@ -54,9 +54,9 @@ const productLines = [
     slug: 'flow-gloss',
     title: 'NZPPF FLOW GLOSS',
     subtitle: 'Nova Formulação G2 | Performance Intermediária',
-    description: 'Reformulada: TPU Técnico G2 com top coat nano-hidrofóbico, agora em 185 micras. Mais absorção de impacto, auto-cura acelerada e 7 anos de garantia.',
+    description: 'Reformulada: TPU Técnico G2 com top coat nano-hidrofóbico, agora em 190 micras. Mais absorção de impacto, auto-cura acelerada e 7 anos de garantia.',
     image: '/assets/images/flow_haval.png',
-    thickness: '185μ',
+    thickness: '190μ',
     warranty: '7 ANOS',
     available: true
   },
@@ -113,7 +113,7 @@ const comparisonData = [
   {
     id: 'flow',
     name: 'FLOW',
-    thickness: '185μ',
+    thickness: '190μ',
     warranty: '7 Anos',
     metrics: [
       { label: 'Brilho', value: 89 },
@@ -122,7 +122,7 @@ const comparisonData = [
       { label: 'Repelência', value: 87 },
       { label: 'Custo-Benefício', value: 90 }
     ],
-    highlight: 'Reformulada com o TPU Técnico G2: a linha intermediária de performance. Agora com 185 micras de corpo.'
+    highlight: 'Reformulada com o TPU Técnico G2: a linha intermediária de performance. Agora com 190 micras de corpo.'
   },
   {
     id: 'prime',

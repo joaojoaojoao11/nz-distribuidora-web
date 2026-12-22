@@ -316,7 +316,7 @@ export default function CoreGloss() {
                       <div className={styles.legendItem}><div className={styles.legendDotCom} style={{ background: '#888', width: 10, height: 10, borderRadius: '50%', display: 'inline-block', marginRight: 8 }}></div> Média Mercado (PU/TPH)</div>
                     </div>
                     {benchmarkData.map((item, index) => {
-                      const getLinePath = (data: number[]) => data.map((val, i) => { const x = 40 + i * (720 / 2); const y = 280 - (val / 100) * 200; return `${i === 0 ? 'M' : 'L'} ${x} ${y}`; }).join(' ');
+                      const getLinePath = (data: number[]) => data.map((val, i) => { const x = 40 + i * (720 / 3); const y = 280 - (val / 100) * 200; return `${i === 0 ? 'M' : 'L'} ${x} ${y}`; }).join(' ');
                       const getAreaPath = (data: number[]) => getLinePath(data) + ` L 760 280 L 40 280 Z`;
                       return (
                         <div key={index} className={styles.svgChartContainer} style={{ marginTop: '2rem' }}>
@@ -331,13 +331,13 @@ export default function CoreGloss() {
                               <filter id="glow"><feGaussianBlur stdDeviation="3" result="cb"/><feMerge><feMergeNode in="cb"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
                             </defs>
                             {[0,25,50,75,100].map(y => { const yP = 280-(y/100)*200; return <g key={y}><line x1="40" y1={yP} x2="760" y2={yP} stroke="rgba(255,255,255,0.04)" strokeWidth="1" strokeDasharray={y===0?"none":"4 4"}/><text x="10" y={yP+4} fill="#666" fontSize="12" fontFamily="monospace">{y}%</text></g> })}
-                            {['Ano 1','Ano 2','Ano 3'].map((l,i) => <text key={l} x={40+i*(720/2)} y="310" fill="#888" fontSize="12" fontFamily="var(--font-heading)" textAnchor="middle">{l}</text>)}
+                            {['Ano 1','Ano 2','Ano 3','Ano 4 (projeção)'].map((l,i) => <text key={l} x={i===3?795:40+i*(720/3)} y="310" fill="#888" fontSize="12" fontFamily="var(--font-heading)" textAnchor={i===3?'end':'middle'}>{l}</text>)}
                             <motion.path d={getAreaPath(item.mercado)} fill={`url(#gCm-${index})`} initial={{opacity:0}} animate={{opacity:1}} transition={{delay:0.3}}/>
                             <motion.path d={getLinePath(item.mercado)} fill="none" stroke="rgba(255,255,255,0.3)" strokeWidth="3" initial={{pathLength:0}} animate={{pathLength:1}} transition={{duration:1.5,ease:"easeOut"}}/>
                             <motion.path d={getAreaPath(item.nz)} fill={`url(#gNz-${index})`} initial={{opacity:0}} animate={{opacity:1}} transition={{delay:0.5}}/>
                             <motion.path d={getLinePath(item.nz)} fill="none" stroke={coreColor} strokeWidth="4" filter="url(#glow)" initial={{pathLength:0}} animate={{pathLength:1}} transition={{duration:1.5,ease:"easeOut",delay:0.2}}/>
-                            {item.nz.map((v,i) => { const x=40+i*(720/2); const y=280-(v/100)*200; return <motion.circle key={`n${i}`} cx={x} cy={y} r="5" fill={coreColor} stroke="#111" strokeWidth="2" initial={{scale:0}} animate={{scale:1}} transition={{delay:1.2+i*0.1}}/> })}
-                            {item.mercado.map((v,i) => { const x=40+i*(720/2); const y=280-(v/100)*200; return <motion.circle key={`c${i}`} cx={x} cy={y} r="4" fill="#888" initial={{scale:0}} animate={{scale:1}} transition={{delay:1+i*0.1}}/> })}
+                            {item.nz.map((v,i) => { const x=40+i*(720/3); const y=280-(v/100)*200; return <motion.circle key={`n${i}`} cx={x} cy={y} r="5" fill={coreColor} stroke="#111" strokeWidth="2" initial={{scale:0}} animate={{scale:1}} transition={{delay:1.2+i*0.1}}/> })}
+                            {item.mercado.map((v,i) => { const x=40+i*(720/3); const y=280-(v/100)*200; return <motion.circle key={`c${i}`} cx={x} cy={y} r="4" fill="#888" initial={{scale:0}} animate={{scale:1}} transition={{delay:1+i*0.1}}/> })}
                           </svg>
                         </div>
                       )

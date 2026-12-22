@@ -141,7 +141,7 @@ export const PPF_PORTFOLIOS: Record<string, PpfPortfolioConfig> = {
     accentRgb: '13, 174, 189',
     heroImage: '/assets/images/flow_hero_haval.png',
     badges: [
-      { value: '185μ', label: 'Espessura' },
+      { value: '190μ', label: 'Espessura' },
       { value: '7 anos', label: 'Garantia de fábrica' },
       { value: 'TPU G2', label: 'Base de 2ª geração' },
       { value: '4', label: 'Acabamentos' },
@@ -150,18 +150,18 @@ export const PPF_PORTFOLIOS: Record<string, PpfPortfolioConfig> = {
       title: 'A nova geração do PPF intermediário',
       paragraphs: [
         'O NZPPF Flow Gloss foi reformulado. A linha estreia o TPU Técnico G2 — uma base de segunda geração — somado a um novo top coat nano-hidrofóbico. Não é a mesma película com outro rótulo: mudou a química e mudou o corpo do filme.',
-        'A espessura subiu de 175 para 185 micras: dez micras a mais de material para absorver pedra, areia e detrito da via antes que cheguem à pintura. E o ganho não parou no volume — a nova base tem estabilidade dimensional e resistência a UV maiores, e o top coat G2 repele água e sujeira com mais eficiência que a formulação anterior.',
+        'A espessura subiu de 175 para 190 micras: quinze micras a mais de material para absorver pedra, areia e detrito da via antes que cheguem à pintura. E o ganho não parou no volume — a nova base tem estabilidade dimensional e resistência a UV maiores, e o top coat G2 repele água e sujeira com mais eficiência que a formulação anterior.',
         'Muito acima de qualquer PU comum, o TPU G2 não resseca, não trinca e regenera micro-riscos com mais rapidez. Foi justamente esse conjunto que permitiu à NZ estender a garantia de fábrica para 7 anos.',
       ],
       quote:
-        'A Flow deixou de ser a escolha de entrada e virou a linha intermediária de performance da NZPPF: 185 micras de corpo com a química da nova geração. Garantia certificada estrutural de 7 ANOS pela NZ.',
+        'A Flow deixou de ser a escolha de entrada e virou a linha intermediária de performance da NZPPF: 190 micras de corpo com a química da nova geração. Garantia certificada estrutural de 7 ANOS pela NZ.',
     },
     tecnologia: {
       title: 'Nova formulação, mais espessura',
       layersImage: '/assets/images/ppf/camadas/flow-camadas-tecnologia.jpg',
       camadas: [
         { name: 'Top Coat Nano-Hidrofóbico G2', desc: 'Camada nova: repele mais água e sujeira e acelera a auto-cura dos micro-riscos.' },
-        { name: 'TPU Técnico G2 185μ (Core)', desc: 'Base de 2ª geração, agora dez micras mais espessa: mais absorção de impacto e mais estabilidade sob UV.' },
+        { name: 'TPU Técnico G2 190μ (Core)', desc: 'Base de 2ª geração, agora quinze micras mais espessa: mais absorção de impacto e mais estabilidade sob UV.' },
         { name: 'Adesivo Acrílico de Alta Conformação', desc: 'Aplicação amigável até nas geometrias mais complexas, com remoção limpa.' },
       ],
     },
@@ -203,8 +203,8 @@ export const PPF_PORTFOLIOS: Record<string, PpfPortfolioConfig> = {
         { name: 'Adesivo Easy-Tack Reposicionável', desc: 'Instalação previsível, sem bolha e sem retrabalho na bancada.' },
       ],
     },
-    benchmarkYears: ['Ano 1', 'Ano 2', 'Ano 3'],
-    benchmarkTitle: 'Desgaste em 3 anos',
+    benchmarkYears: ['Ano 1', 'Ano 2', 'Ano 3', 'Ano 4*'],
+    benchmarkTitle: 'Desgaste em 4 anos (*projeção)',
     finishesTitle: 'Acabamentos disponíveis',
     fileName: 'NZPPF_Core_Gloss_Portfolio.pdf',
   },
@@ -261,8 +261,8 @@ export const PPF_PORTFOLIOS: Record<string, PpfPortfolioConfig> = {
       quote:
         '190 micras de TPU de alta performance atuando como camada de absorção de impacto aplicada na face externa do parabrisa. Proteção invisível. Desempenho real.',
     },
-    benchmarkYears: ['Ano 1', 'Ano 2', 'Ano 3'],
-    benchmarkTitle: 'Desgaste em 3 anos',
+    benchmarkYears: ['Ano 1', 'Ano 2'],
+    benchmarkTitle: 'Desgaste em 2 anos',
     fileName: 'NZPPF_Windshield_Portfolio.pdf',
   },
 };

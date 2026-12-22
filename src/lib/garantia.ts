@@ -37,7 +37,7 @@ export interface LinhaGarantia {
 export const LINHAS_PPF: LinhaGarantia[] = [
   { id: 'luxury', nome: 'NZPPF LUXURY', rotulo: 'Luxury', detalhe: 'TPU alifático 190 μ', tipo: 'PPF', garantiaAnos: 12, durabilidadeAnos: 15, foto: '/assets/garantia/linha-luxury.webp' },
   { id: 'prime', nome: 'NZPPF PRIME', rotulo: 'Prime', detalhe: 'TPU 190 μ · nano-dúplex', tipo: 'PPF', garantiaAnos: 10, durabilidadeAnos: 12, foto: '/assets/garantia/linha-prime.webp' },
-  { id: 'flow', nome: 'NZPPF FLOW', rotulo: 'Flow', detalhe: 'TPU G2 185 μ · hidrofóbico', tipo: 'PPF', garantiaAnos: 7, durabilidadeAnos: 9, foto: '/assets/garantia/linha-flow.webp' },
+  { id: 'flow', nome: 'NZPPF FLOW', rotulo: 'Flow', detalhe: 'TPU G2 190 μ · hidrofóbico', tipo: 'PPF', garantiaAnos: 7, durabilidadeAnos: 9, foto: '/assets/garantia/linha-flow.webp' },
   { id: 'core', nome: 'NZPPF CORE', rotulo: 'Core', detalhe: 'Híbrido 175 μ', tipo: 'PPF', garantiaAnos: 4, durabilidadeAnos: 5, foto: '/assets/garantia/linha-core.webp' },
   { id: 'headlight', nome: 'NZPPF HEADLIGHT', rotulo: 'Headlight', detalhe: 'Faróis · 3 tonalidades', tipo: 'PPF', garantiaAnos: 10, durabilidadeAnos: 12, foto: '/assets/garantia/linha-headlight.webp', areasFixas: ['Faróis'] },
   { id: 'windshield', nome: 'NZPPF WINDSHIELD', rotulo: 'Windshield', detalhe: 'Para-brisa · 190 μ', tipo: 'PPF', garantiaAnos: 2, durabilidadeAnos: 3, foto: '/assets/garantia/linha-windshield.webp', areasFixas: ['Parabrisa'] },

@@ -68,7 +68,7 @@ export const LINE_PROFILES: Record<string, LineProfile> = {
     imageSubject:
       'Chinese premium SUV or premium electric car — preferably GWM brand vehicle (Haval H6 or H9, Tank 300 or 500, Ora 03) or BYD Han / Tang, or premium electric Volvo XC40 Recharge — modern urban setting or charging station ambient',
     factsContext:
-      'TPU Técnico G2 185μ (nova formulação — subiu de 175 para 185μ). Top-coat nano-hidrofóbico G2. Garantia de 7 anos. Muito acima de qualquer PU comum. Regeneração térmica acelerada. Adesivo acrílico pra conformação em curvas complexas. Linha intermediária de performance da NZPPF.',
+      'TPU Técnico G2 190μ (nova formulação — subiu de 175 para 190μ). Top-coat nano-hidrofóbico G2. Garantia de 7 anos. Muito acima de qualquer PU comum. Regeneração térmica acelerada. Adesivo acrílico pra conformação em curvas complexas. Linha intermediária de performance da NZPPF.',
   },
   'core-gloss': {
     slug: 'core-gloss',

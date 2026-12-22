@@ -22,11 +22,12 @@ export const tabelaTecnica = [
   { icon: RegeneracaoIcon, info: 'Garantia Comprovada', spec: '4 Anos', detalhe: 'Certificação formal da fábrica para blindar a sua loja.' }
 ];
 
+// Ano 4 = projeção: continua a queda do ano 2 para o ano 3 (não é medição). Rotulado "projeção" nos gráficos.
 export const benchmarkData = [
-  { metric: 'Facilidade de Aplicação', desc: 'Desempenho sob estiramento e re-posicionamento', nz: [95, 88, 80], mercado: [80, 65, 50] },
-  { metric: 'Relação Custo vs Durabilidade', desc: 'A matemática da margem', nz: [96, 90, 85], mercado: [70, 60, 50] },
-  { metric: 'Barreira Hidrofóbica', desc: 'Resistência a chuvas', nz: [87, 80, 74], mercado: [80, 60, 40] },
-  { metric: 'Manutenção do Brilho (Meses)', desc: 'Previsibilidade do brilho (Top Coat)', nz: [90, 84, 80], mercado: [75, 60, 55] }
+  { metric: 'Facilidade de Aplicação', desc: 'Desempenho sob estiramento e re-posicionamento', nz: [95, 88, 80, 72], mercado: [80, 65, 50, 35] },
+  { metric: 'Relação Custo vs Durabilidade', desc: 'A matemática da margem', nz: [96, 90, 85, 80], mercado: [70, 60, 50, 40] },
+  { metric: 'Barreira Hidrofóbica', desc: 'Resistência a chuvas', nz: [87, 80, 74, 68], mercado: [80, 60, 40, 20] },
+  { metric: 'Manutenção do Brilho (Meses)', desc: 'Previsibilidade do brilho (Top Coat)', nz: [90, 84, 80, 76], mercado: [75, 60, 55, 50] }
 ];
 
 export const diferenciais = [
