@@ -31,6 +31,7 @@ type Nivel = 'pronta-entrega' | 'ultimas-unidades' | 'sob-encomenda';
 interface Produto {
   slug: string;
   erp_sku: string | null;
+  linha_key: string | null;
   tipo_vinculo: string;
   /** Agendado: para quem não é admin, o slug "não existe" ainda. */
   publicar_em: string | null;
@@ -87,7 +88,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
   const { data: produtosData } = await site
     .from('produtos')
-    .select('slug, erp_sku, tipo_vinculo, publicar_em')
+    .select('slug, erp_sku, linha_key, tipo_vinculo, publicar_em')
     .in('slug', slugs);
   const produtos = (produtosData ?? []) as Produto[];
 
@@ -105,19 +106,19 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
   const { data: cfg } = await site
     .from('loja_config')
-    .select('limite_ultimas_unidades_ml')
+    .select('limite_ultimas_unidades_ml, linhas_reposicao_imediata')
     .eq('id', 1)
     .maybeSingle();
-  const limiteGlobal = Number(
-    (cfg as { limite_ultimas_unidades_ml?: number } | null)?.limite_ultimas_unidades_ml ?? 30
-  );
+  const config = cfg as { limite_ultimas_unidades_ml?: number; linhas_reposicao_imediata?: string[] } | null;
+  const limiteGlobal = Number(config?.limite_ultimas_unidades_ml ?? 30);
+  const reposicaoImediata = config?.linhas_reposicao_imediata ?? [];
 
   const itens: Record<string, unknown> = {};
   for (const slug of slugs) {
     const p = produtos.find((x) => x.slug === slug);
     const e = p?.erp_sku ? espelhoPorSku.get(p.erp_sku) : undefined;
     const parceiros = p?.erp_sku ? parceiroPorSku.get(p.erp_sku) : undefined;
-    itens[slug] = await montar(p, e, papel, limiteGlobal, parceiros, detalhado);
+    itens[slug] = await montar(p, e, papel, limiteGlobal, parceiros, detalhado, reposicaoImediata);
   }
 
   // Compatibilidade com o chamador de um produto só: mesmo objeto no topo.
@@ -134,13 +135,14 @@ async function montar(
   papel: Papel,
   limiteGlobal: number,
   parceiros?: EstoqueParceiro[],
-  detalhado = papel === 'reseller' || papel === 'lojista' || papel === 'admin'
+  detalhado = papel === 'reseller' || papel === 'lojista' || papel === 'admin',
+  reposicaoImediata: string[] = []
 ) {
   if (!p || !p.erp_sku) return { mapeado: false };
   if (papel !== 'admin' && estaAgendado(p.publicar_em)) return { mapeado: false };
   if (!e) return { mapeado: true, semDados: true };
 
-  const nivel = classificar(e, limiteGlobal);
+  const nivel = classificar(e, limiteGlobal, !!p.linha_key && reposicaoImediata.includes(p.linha_key));
 
   // --- nível 1: todo mundo. Só o badge qualitativo.
   const r: Record<string, unknown> = {
@@ -189,8 +191,9 @@ function safeJson(raw: string): Record<string, unknown> {
 }
 
 /** Mesma régua da view loja_catalogo — mudou lá, muda aqui. */
-function classificar(e: Espelho, limiteGlobal: number): Nivel {
+function classificar(e: Espelho, limiteGlobal: number, reposicaoImediata = false): Nivel {
   if (!e.ativo || e.saldo_ml <= 0) return 'sob-encomenda';
+  if (reposicaoImediata) return 'pronta-entrega';
   const limite = e.estoque_minimo && e.estoque_minimo > 0 ? Number(e.estoque_minimo) : limiteGlobal;
   return e.saldo_ml <= limite ? 'ultimas-unidades' : 'pronta-entrega';
 }
