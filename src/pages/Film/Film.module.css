@@ -65,6 +65,11 @@
 .lei { margin-top: 2rem; color: var(--text-secondary); max-width: 62em; }
 .lei strong { color: var(--text-primary); font-weight: 500; }
 
+.fonte { margin-top: 1rem; font-size: 0.88rem; line-height: 1.6; color: var(--text-secondary); max-width: 70em; }
+.baixar { display: inline-flex; align-items: center; min-height: 48px; margin-top: 1.5rem; color: var(--text-primary); text-decoration: underline; text-decoration-color: rgba(255,255,255,0.35); text-underline-offset: 5px; }
+.baixar:hover { text-decoration-color: currentColor; }
+.docs { display: flex; flex-wrap: wrap; gap: 0 2rem; }
+
 /* Tonalidades */
 .grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 2rem; }
 .cartao { display: flex; flex-direction: column; text-decoration: none; color: inherit; border-radius: 12px; overflow: hidden; background: #0b0b0b; border: 1px solid var(--border-light); transition: border-color var(--transition-snappy); }

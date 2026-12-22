@@ -113,6 +113,17 @@ ok('data no futuro barra', erro({ data_aplicacao: '2099-01-01' }) === 'data-inva
 ok('placa inválida barra', erro({ veiculo_placa_chassi: 'AB12' }) === 'placa-invalida');
 ok('chassi de 17 passa', erro({ veiculo_placa_chassi: '9BWZZZ377VT004251' }) === 'passou');
 ok('linha PPF inventada barra', erro({ produto_nome: 'NZPPF SUPER' }) === 'produto-invalido');
+{
+  // NZFILM: o produto leva a tonalidade, as peças são vidros e os anos saem do servidor.
+  const FILM = { linha_escolhida: 'NZFilm', produto_nome: 'NZFILM PRISM CERAMIC G35', areas_protegidas: ['Vidro Traseiro', 'Capô'] };
+  const v = dados.validarRegistro({ ...BASE, ...FILM });
+  ok('NZFILM Prism G35: 12 anos, só vidros', v.ok && v.linha.garantia_anos === 12 && v.linha.linha_escolhida === 'NZFilm' && JSON.stringify(v.linha.areas_protegidas) === '["Vidro Traseiro"]');
+  const c = dados.validarRegistro({ ...BASE, ...FILM, produto_nome: 'nzfilm carbon sense g5', tipo_servico: 'Total/Full' });
+  ok('NZFILM Carbon G5 no carro todo: 10 anos, "Todos os vidros"', c.ok && c.linha.garantia_anos === 10 && c.linha.produto_nome === 'NZFILM CARBON SENSE G5' && dados.textoDaCobertura(c.linha.tipo_servico, c.linha.areas_protegidas) === 'Todos os vidros');
+  ok('NZFILM sem tonalidade barra', erro({ ...FILM, produto_nome: 'NZFILM PRISM CERAMIC' }) === 'produto-invalido');
+  ok('NZFILM em móvel barra', erro({ ...FILM, tipo_servico: 'Movel/Eletro' }) === 'servico-invalido');
+  ok('NZFILM: nome de exibição e foto', dados.nomeDeExibicao('NZFILM PRISM CERAMIC G35') === 'NZFILM Prism Ceramic G35' && dados.fotoDaGarantia({ linha_escolhida: 'NZFilm', produto_nome: 'NZFILM CARBON SENSE G5' }) === 'film-carbon');
+}
 ok('móvel com envelopamento barra', erro({ linha_escolhida: 'NZWrap', produto_nome: 'NZWRAP RED', tipo_servico: 'Movel/Eletro' }) === 'servico-invalido');
 ok('parcial sem área barra', erro({ areas_protegidas: [] }) === 'areas-invalidas');
 ok('impresso sem número barra', erro({ cliente_cep: '06454-000', cliente_endereco: 'Rua A', cliente_numero: '' }) === 'endereco-incompleto');

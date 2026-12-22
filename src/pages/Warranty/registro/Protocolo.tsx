@@ -9,7 +9,7 @@ import { Link } from 'react-router-dom';
 import { Clock3, Copy, Printer } from 'lucide-react';
 import Cuidados from './Cuidados';
 import { copiar } from '../../../lib/shop/checkout';
-import { LOGO_DA_LINHA, dataHoraBr, formatarDataISO, nomeDeExibicao, textoDaCobertura } from '../../../lib/garantia';
+import { LOGO_DA_LINHA, NOME_DA_MARCA, dataHoraBr, formatarDataISO, nomeDeExibicao, textoDaCobertura, tipoDaLinha } from '../../../lib/garantia';
 import type { DadosCertificado } from '../Certificado';
 import doc from '../Certificado.module.css';
 import styles from './Registro.module.css';
@@ -29,7 +29,7 @@ export default function Protocolo({ protocolo, criadoEm, dados, email, emailEnvi
   const titulo = useRef<HTMLHeadingElement>(null);
   const [copiado, setCopiado] = useState(false);
   const movel = dados.servico === 'Movel/Eletro';
-  const tipo = dados.linha === 'NZWrap' ? 'NZWrap' : 'PPF';
+  const tipo = tipoDaLinha(dados.linha);
 
   useEffect(() => {
     window.scrollTo({ top: 0 });
@@ -69,7 +69,7 @@ export default function Protocolo({ protocolo, criadoEm, dados, email, emailEnvi
       <article className={`${doc.cert} ${doc.imprimivel}`} aria-label="Comprovante de registro de garantia">
         <header className={doc.topo}>
           <div>
-            <img src={LOGO_DA_LINHA[tipo]} alt={tipo === 'PPF' ? 'NZPPF' : 'NZWRAP'} className={doc.logo} />
+            <img src={LOGO_DA_LINHA[tipo]} alt={NOME_DA_MARCA[tipo]} className={doc.logo} />
             <p className={doc.tipo}>Comprovante de registro</p>
           </div>
           <span className={doc.situacao}>Em análise</span>

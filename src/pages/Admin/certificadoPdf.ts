@@ -132,6 +132,9 @@ export async function gerarCertificadoPdf(warranty: CertificadoPdf) {
 
   if (warranty.linha_escolhida.toUpperCase() === 'NZWRAP') {
     termsText = `Garantia oficial NZWrap contra defeitos de fabricação. Cobertura válida por ${garAnos || 3} ANOS a partir da data de aplicação, sujeita às avaliações técnicas e manutenções preventivas corretas. Expectativa de durabilidade: ${durAnos || 5} ANOS.`;
+  } else if (warranty.linha_escolhida.toUpperCase() === 'NZFILM') {
+    // Pedido do João em 22/12/2026: incluir a NZFILM. Só o texto e a logo mudam; o layout é o mesmo.
+    termsText = `Garantia oficial NZFILM: ${garAnos} ANOS de cobertura contra desbotamento, delaminação e falhas ópticas da película, a partir da data de aplicação, sob condições normais de uso e limpeza sem amônia, álcool ou produtos abrasivos.`;
   } else {
     termsText = `Garantia Autêntica NZPPF: ${garAnos} ANOS de cobertura oficial contra amarelamento precoce, delaminação e rachaduras estruturais sob condições normais de uso. Expectativa de Vida Útil e Durabilidade: ${durAnos} ANOS, desde que preservadas as manutenções trimestrais exigidas e excluindo polimentos agressivos.`;
   }
@@ -179,7 +182,9 @@ export async function gerarCertificadoPdf(warranty: CertificadoPdf) {
   try {
     const logoUrl = warranty.linha_escolhida.toUpperCase() === 'NZWRAP' 
       ? '/assets/simbolos/LOGO-NZWRAP-BRANCO.svg' 
-      : '/assets/simbolos/LOGO-NZPPF-BRANCO.svg';
+      : warranty.linha_escolhida.toUpperCase() === 'NZFILM'
+        ? '/assets/simbolos/LOGO-NZFILM-BRANCO.svg'
+        : '/assets/simbolos/LOGO-NZPPF-BRANCO.svg';
 
     const img = new Image();
     img.crossOrigin = 'Anonymous';

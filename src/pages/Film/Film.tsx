@@ -1,7 +1,9 @@
 // NZFILM: página da marca de película para vidros (21/12/2026).
 //
-// Sem número de rejeição de calor, UV ou garantia de propósito: a ficha do
-// fornecedor ainda não chegou. Entram aqui quando ela chegar.
+// Números: Prism G35 e G5 medidos pela NZ em 22/12/2026 (medidor LS160); a G20
+// não foi medida. Carbon e garantias vêm do registro da linha (catálogo NZFILM).
+// Os PDFs em /assets/docs/nzfilm saem de NZ-AGENTES/CLEDNA/scripts/nzfilm/catalogo.py:
+// mudou número aqui, gere os PDFs de novo.
 //
 // Os cartões de tonalidade levam ao anúncio da NZSTORE quando ele está no ar;
 // fora da loja, abrem a Central de Vendas.
@@ -14,6 +16,7 @@ import { SITE_URL } from '../../lib/siteConfig';
 import { useShopCatalog } from '../../lib/shop/store';
 import styles from './Film.module.css';
 
+const DOCS = '/assets/docs/nzfilm';
 const IMG = '/assets/images/nzfilm';
 const LOGOS = '/assets/logos/nzfilm';
 
@@ -30,7 +33,8 @@ const LINHAS = [
     chamada: 'Nano cerâmica. Menos calor dentro do carro.',
     texto:
       'As partículas de cerâmica trabalham sobre o infravermelho, a parte do sol que esquenta. O conforto térmico não depende só de escurecer o vidro.',
-    pontos: ['Foco em conforto térmico', 'Visual neutro', 'Tonalidades G35, G20 e G5'],
+    pontos: ['Barra 95,2% do infravermelho na G5 e 90,8% na G35', '100% de UV barrado na medição', 'Visual neutro, sem metal', '12 anos de garantia'],
+    pdf: 'NZFILM_Prism_Ceramic_Catalogo.pdf',
     skus: { g5: 'NZF01', g20: 'NZF02', g35: 'NZF03' },
   },
   {
@@ -39,7 +43,8 @@ const LINHAS = [
     chamada: 'Carbono. O preto que valoriza o carro.',
     texto:
       'O carbono dá o tom fechado e uniforme que o cliente procura quando pede vidro escuro. É a linha de entrada do NZFILM para o dia a dia da loja.',
-    pontos: ['Foco em estética e privacidade', 'Preto profundo', 'Tonalidades G35, G20 e G5'],
+    pontos: ['Preto profundo e uniforme', 'Barra até 60% do infravermelho e 99%+ de UV', 'Sem metal', '10 anos de garantia'],
+    pdf: 'NZFILM_Carbon_Sense_Catalogo.pdf',
     skus: { g5: 'NZF04', g20: 'NZF05', g35: 'NZF06' },
   },
 ] as const;
@@ -47,6 +52,9 @@ const LINHAS = [
 const COMPARA = [
   ['Tecnologia', 'Nano cerâmica', 'Carbono'],
   ['Para quem pede', 'Conforto térmico', 'Estética e privacidade'],
+  ['Infravermelho barrado', '90,8% (G35) e 95,2% (G5)', 'Até 60%'],
+  ['UV barrado', '100% na medição', '99%+'],
+  ['Garantia', '12 anos', '10 anos'],
   ['Tonalidades', 'G5, G20 e G35', 'G5, G20 e G35'],
   ['Rolo', '1,52 × 30 m', '1,52 × 30 m'],
   ['Venda', 'Rolo fechado ou por metro', 'Rolo fechado ou por metro'],
@@ -155,6 +163,9 @@ export default function Film() {
                 <li key={p}>{p}</li>
               ))}
             </ul>
+            <a href={`${DOCS}/${l.pdf}`} download className={styles.baixar}>
+              Baixar o catálogo {l.nome} (PDF)
+            </a>
           </div>
         </section>
       ))}
@@ -182,6 +193,14 @@ export default function Film() {
               ))}
             </tbody>
           </table>
+          <p className={styles.fonte}>
+            Prism: medição da NZ em dezembro de 2026, na película solta, com medidor LS160 (infravermelho em torno de 940 nm,
+            margem de ±2%). A G20 ainda não foi medida. Carbon: dados de registro da linha. Infravermelho barrado não é o mesmo que calor total barrado.
+          </p>
+          <p className={styles.docs}>
+            <a href={`${DOCS}/NZFILM_Catalogo_Completo.pdf`} download className={styles.baixar}>Baixar o catálogo completo (PDF)</a>
+            <Link to="/registro-garantia" className={styles.baixar}>Registrar a garantia</Link>
+          </p>
           <p className={styles.lei}>
             <strong>Onde aplicar.</strong> No para-brisa e nos vidros laterais dianteiros, o Contran exige pelo menos 70% de
             passagem de luz (Resolução 960/2022). As tonalidades G5, G20 e G35 não atendem a esse limite. Nos demais vidros,

@@ -28,6 +28,13 @@ export const LINHAS_PPF: LinhaServidor[] = [
   { nome: 'NZPPF WINDSHIELD', rotulo: 'Windshield', anos: 2, durabilidade: 3, foto: 'windshield' },
 ];
 
+// NZFILM: anos do registro da linha. O produto leva a tonalidade no fim.
+export const LINHAS_FILM: LinhaServidor[] = [
+  { nome: 'NZFILM PRISM CERAMIC', rotulo: 'Prism Ceramic', anos: 12, durabilidade: 12, foto: 'film-prism' },
+  { nome: 'NZFILM CARBON SENSE', rotulo: 'Carbon Sense', anos: 10, durabilidade: 10, foto: 'film-carbon' },
+];
+const TONS_FILM = ['G35', 'G20', 'G5'];
+
 // D2 do plano: envelopamento com 3 anos — o que a tela sempre mostrou.
 export const ENVELOPAMENTO = { anos: 3, durabilidade: 3, foto: 'nzwrap' };
 
@@ -35,6 +42,9 @@ export const AREAS = [
   'Capô', 'Teto', 'Para-choque Dianteiro', 'Para-choque Traseiro',
   'Laterais', 'Portas', 'Para-lamas', 'Retrovisores', 'Faróis', 'Parabrisa', 'Interno',
 ];
+
+export const VIDROS = ['Vidros Laterais Dianteiros', 'Vidros Laterais Traseiros', 'Vidro Traseiro', 'Parabrisa', 'Teto Solar'];
+const TODOS_OS_VIDROS = 'Todos os Vidros';
 
 const SERVICOS = ['Total/Full', 'Parcial', 'Movel/Eletro'] as const;
 type Servico = (typeof SERVICOS)[number];
@@ -78,12 +88,21 @@ export function linhaPpf(produto: string): LinhaServidor | null {
   return LINHAS_PPF.find((l) => l.nome === produto.trim().toUpperCase()) ?? null;
 }
 
+/** "NZFILM PRISM CERAMIC G35" → a linha; sem tonalidade válida, nada. */
+export function linhaFilm(produto: string): LinhaServidor | null {
+  const nome = produto.trim().toUpperCase();
+  return LINHAS_FILM.find((l) => TONS_FILM.some((t) => nome === `${l.nome} ${t}`)) ?? null;
+}
+
 export function nomeDeExibicao(produto: string): string {
   const l = linhaPpf(produto);
-  return l ? `NZPPF ${l.rotulo}` : produto.trim();
+  if (l) return `NZPPF ${l.rotulo}`;
+  const f = linhaFilm(produto);
+  return f ? `NZFILM ${f.rotulo}${produto.trim().toUpperCase().slice(f.nome.length)}` : produto.trim();
 }
 
 export function fotoDaGarantia(g: Pick<Garantia, 'produto_nome' | 'linha_escolhida'>): string {
+  if (g.linha_escolhida === 'NZFilm') return linhaFilm(g.produto_nome)?.foto ?? 'film-prism';
   return g.linha_escolhida === 'NZWrap' ? ENVELOPAMENTO.foto : linhaPpf(g.produto_nome)?.foto ?? 'prime';
 }
 
@@ -106,7 +125,7 @@ export function dataHoraBr(iso: string | null | undefined): string {
 }
 
 export function textoDaCobertura(servico: string | null, areas: string[] | null): string {
-  if (servico === 'Total/Full') return 'Carro inteiro';
+  if (servico === 'Total/Full') return (areas ?? []).includes(TODOS_OS_VIDROS) ? 'Todos os vidros' : 'Carro inteiro';
   if (servico === 'Movel/Eletro') return 'Móvel / eletrodoméstico';
   return (areas ?? []).filter((a) => a !== 'Veículo Completo' && a !== 'Item Completo').join(', ') || 'Parcial';
 }
@@ -155,19 +174,21 @@ export type ErroRegistro =
  * o insert (sem protocolo, status e datas — quem põe é o trigger do banco).
  */
 export function validarRegistro(d: Record<string, unknown>): { ok: true; linha: Record<string, unknown> } | { ok: false; erro: ErroRegistro } {
-  const linhaEscolhida = d.linha_escolhida === 'NZWrap' ? 'NZWrap' : d.linha_escolhida === 'PPF' ? 'PPF' : '';
+  const linhaEscolhida = d.linha_escolhida === 'NZWrap' ? 'NZWrap' : d.linha_escolhida === 'PPF' ? 'PPF' : d.linha_escolhida === 'NZFilm' ? 'NZFilm' : '';
   const produto = texto(d.produto_nome, 120);
-  const ppf = linhaEscolhida === 'PPF' ? linhaPpf(produto) : null;
-  if (!linhaEscolhida || (linhaEscolhida === 'PPF' && !ppf) || produto.length < 2) return { ok: false, erro: 'produto-invalido' };
+  const film = linhaEscolhida === 'NZFilm';
+  // Linha NZ (PPF ou película de vidro): nome e anos saem da lista daqui.
+  const linhaNz = linhaEscolhida === 'PPF' ? linhaPpf(produto) : film ? linhaFilm(produto) : null;
+  if (!linhaEscolhida || (linhaEscolhida !== 'NZWrap' && !linhaNz) || produto.length < 2) return { ok: false, erro: 'produto-invalido' };
 
   const servico = SERVICOS.includes(d.tipo_servico as Servico) ? (d.tipo_servico as Servico) : null;
   if (!servico || (servico === 'Movel/Eletro' && linhaEscolhida !== 'PPF')) return { ok: false, erro: 'servico-invalido' };
 
   let areas: string[];
-  if (servico === 'Total/Full') areas = ['Veículo Completo'];
+  if (servico === 'Total/Full') areas = [film ? TODOS_OS_VIDROS : 'Veículo Completo'];
   else if (servico === 'Movel/Eletro') areas = ['Item Completo'];
   else {
-    areas = Array.isArray(d.areas_protegidas) ? [...new Set(d.areas_protegidas.filter((a): a is string => typeof a === 'string' && AREAS.includes(a)))] : [];
+    areas = Array.isArray(d.areas_protegidas) ? [...new Set(d.areas_protegidas.filter((a): a is string => typeof a === 'string' && (film ? VIDROS : AREAS).includes(a)))] : [];
     if (!areas.length) return { ok: false, erro: 'areas-invalidas' };
   }
 
@@ -227,12 +248,12 @@ export function validarRegistro(d: Record<string, unknown>): { ok: true; linha: 
       veiculo_modelo: modelo,
       aplicador_nome: aplicador,
       data_aplicacao: data,
-      produto_nome: ppf ? ppf.nome : produto,
+      produto_nome: linhaNz ? produto.toUpperCase() : produto,
       linha_escolhida: linhaEscolhida,
       tipo_servico: servico,
       areas_protegidas: areas,
-      garantia_anos: ppf ? ppf.anos : ENVELOPAMENTO.anos,
-      durabilidade_anos: ppf ? ppf.durabilidade : ENVELOPAMENTO.durabilidade,
+      garantia_anos: linhaNz ? linhaNz.anos : ENVELOPAMENTO.anos,
+      durabilidade_anos: linhaNz ? linhaNz.durabilidade : ENVELOPAMENTO.durabilidade,
     },
   };
 }

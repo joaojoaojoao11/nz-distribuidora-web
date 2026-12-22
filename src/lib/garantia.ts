@@ -16,7 +16,7 @@ import { digitandoDocumento as mascaraDocumento, formatarCpfCnpj, somenteDigitos
 import { formatarTelefone, telefoneOk } from './shop/conta';
 import { formatarCep } from './shop/checkout';
 
-export type TipoLinha = 'PPF' | 'NZWrap';
+export type TipoLinha = 'PPF' | 'NZWrap' | 'NZFilm';
 export type TipoServico = 'Total/Full' | 'Parcial' | 'Movel/Eletro';
 
 export interface LinhaGarantia {
@@ -58,20 +58,41 @@ export const ENVELOPAMENTO: LinhaGarantia = {
   foto: '/assets/garantia/linha-nzwrap.webp',
 };
 
+// Película de vidro. O `produto_nome` leva a tonalidade ("NZFILM PRISM CERAMIC G35").
+// Anos do registro da linha (catálogo e ficha técnica NZFILM). A vida útil
+// fica igual à garantia: não há outro número registrado.
+export const LINHAS_FILM: LinhaGarantia[] = [
+  { id: 'film-prism', nome: 'NZFILM PRISM CERAMIC', rotulo: 'Prism Ceramic', detalhe: 'Nano cerâmica', tipo: 'NZFilm', garantiaAnos: 12, durabilidadeAnos: 12, foto: '/assets/garantia/linha-film-prism.webp' },
+  { id: 'film-carbon', nome: 'NZFILM CARBON SENSE', rotulo: 'Carbon Sense', detalhe: 'Carbono', tipo: 'NZFilm', garantiaAnos: 10, durabilidadeAnos: 10, foto: '/assets/garantia/linha-film-carbon.webp' },
+];
+
+export const TONS_FILM = ['G35', 'G20', 'G5'] as const;
+
+export const NOME_DA_MARCA: Record<TipoLinha, string> = { PPF: 'NZPPF', NZWrap: 'NZWRAP', NZFilm: 'NZFILM' };
+
+/** `linha_escolhida` do banco → tipo; valor antigo ou vazio é PPF, como sempre foi. */
+export function tipoDaLinha(v: string | null | undefined): TipoLinha {
+  return v === 'NZWrap' || v === 'NZFilm' ? v : 'PPF';
+}
+
 export const LOGO_DA_LINHA: Record<TipoLinha, string> = {
   PPF: '/assets/logos/logo-nzppf-tamanho-certo.svg',
   NZWrap: '/assets/logos/logo-nzwrap-tamanho-certo.svg',
+  NZFilm: '/assets/logos/nzfilm/logo-nzfilm-branco.svg',
 };
 
 export function linhaPorId(id: string): LinhaGarantia | null {
   if (id === ENVELOPAMENTO.id) return ENVELOPAMENTO;
-  return LINHAS_PPF.find((l) => l.id === id) ?? null;
+  return [...LINHAS_PPF, ...LINHAS_FILM].find((l) => l.id === id) ?? null;
 }
 
 /** "NZPPF LUXURY" → "NZPPF Luxury"; o resto (vinil digitado) fica como veio. */
 export function nomeDeExibicao(produto: string): string {
-  const l = LINHAS_PPF.find((x) => x.nome === produto.trim().toUpperCase());
-  return l ? `NZPPF ${l.rotulo}` : produto.trim();
+  const nome = produto.trim().toUpperCase();
+  const l = LINHAS_PPF.find((x) => x.nome === nome);
+  if (l) return `NZPPF ${l.rotulo}`;
+  const f = LINHAS_FILM.find((x) => nome.startsWith(x.nome));
+  return f ? `NZFILM ${f.rotulo}${nome.slice(f.nome.length)}` : produto.trim();
 }
 
 export const AREAS = [
@@ -79,11 +100,15 @@ export const AREAS = [
   'Laterais', 'Portas', 'Para-lamas', 'Retrovisores', 'Faróis', 'Parabrisa', 'Interno',
 ] as const;
 
+/** Película de vidro: as peças são os vidros. */
+export const VIDROS = ['Vidros Laterais Dianteiros', 'Vidros Laterais Traseiros', 'Vidro Traseiro', 'Parabrisa', 'Teto Solar'] as const;
+export const TODOS_OS_VIDROS = 'Todos os Vidros';
+
 /** O "Parcial frontal / kit" de antes, num toque. */
 export const KIT_FRONTAL = ['Capô', 'Para-choque Dianteiro', 'Para-lamas', 'Retrovisores', 'Faróis'];
 
 export function textoDaCobertura(servico: string, areas: string[]): string {
-  if (servico === 'Total/Full') return 'Carro inteiro';
+  if (servico === 'Total/Full') return areas.includes(TODOS_OS_VIDROS) ? 'Todos os vidros' : 'Carro inteiro';
   if (servico === 'Movel/Eletro') return 'Móvel / eletrodoméstico';
   if (servico === 'Parcial') return areas.length ? areas.join(', ') : 'Parcial';
   return '';
@@ -93,7 +118,7 @@ export function textoDaCobertura(servico: string, areas: string[]): string {
 
 export interface Rascunho {
   linhaId: string;
-  /** Envelopamento: o vinil aplicado. */
+  /** Envelopamento: o vinil aplicado. NZFILM: a tonalidade. */
   material: string;
   servico: TipoServico | '';
   areas: string[];
@@ -278,11 +303,12 @@ export function errosDoPasso(passo: Passo, r: Rascunho): Erros {
   if (passo === 'produto') {
     if (!linha) e.linhaId = 'Escolha o que foi aplicado.';
     else if (linha.tipo === 'NZWrap' && r.material.trim().length < 2) e.material = 'Informe o vinil aplicado.';
+    else if (linha.tipo === 'NZFilm' && !(TONS_FILM as readonly string[]).includes(r.material)) e.material = 'Escolha a tonalidade.';
   }
   if (passo === 'cobertura') {
     if (!r.servico) e.servico = 'Escolha onde foi aplicado.';
     else if (r.servico === 'Movel/Eletro' && linha?.tipo !== 'PPF') e.servico = 'Móvel e eletrodoméstico só com NZPPF.';
-    else if (r.servico === 'Parcial' && r.areas.length === 0) e.areas = 'Marque ao menos uma peça.';
+    else if (r.servico === 'Parcial' && r.areas.length === 0) e.areas = linha?.tipo === 'NZFilm' ? 'Marque ao menos um vidro.' : 'Marque ao menos uma peça.';
   }
   if (passo === 'veiculo') {
     const movel = ehMovel(r);
@@ -332,7 +358,15 @@ export function garantiaDoRascunho(r: Rascunho): { anos: number; durabilidade: n
 export function produtoDoRascunho(r: Rascunho): string {
   const l = linhaPorId(r.linhaId);
   if (!l) return '';
+  if (l.tipo === 'NZFilm') return `${l.nome} ${r.material}`.trim();
   return l.tipo === 'NZWrap' ? r.material.trim() : l.nome;
+}
+
+/** As peças como vão para o banco e para a prévia. */
+export function areasDoRascunho(r: Rascunho): string[] {
+  if (r.servico === 'Total/Full') return [linhaPorId(r.linhaId)?.tipo === 'NZFilm' ? TODOS_OS_VIDROS : 'Veículo Completo'];
+  if (r.servico === 'Movel/Eletro') return ['Item Completo'];
+  return r.areas;
 }
 
 /**
@@ -362,7 +396,7 @@ export function montarPayload(r: Rascunho) {
     produto_nome: produtoDoRascunho(r) || (l?.tipo ?? ''),
     linha_escolhida: l?.tipo ?? '',
     tipo_servico: r.servico,
-    areas_protegidas: r.servico === 'Total/Full' ? ['Veículo Completo'] : r.servico === 'Movel/Eletro' ? ['Item Completo'] : r.areas,
+    areas_protegidas: areasDoRascunho(r),
     garantia_anos: anos,
     durabilidade_anos: durabilidade,
   };

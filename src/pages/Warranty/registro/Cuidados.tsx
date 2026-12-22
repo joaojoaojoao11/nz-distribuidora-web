@@ -5,6 +5,7 @@
 // PLANO_REGISTRO_GARANTIA.md), à espera da aprovação do João.
 
 import { ChevronDown } from 'lucide-react';
+import type { TipoLinha } from '../../../lib/garantia';
 import styles from './Registro.module.css';
 
 interface Cuidado {
@@ -59,6 +60,24 @@ const ENVELOPAMENTO: Cuidado[] = [
   },
 ];
 
+const PELICULA: Cuidado[] = [
+  {
+    titulo: 'Os primeiros 7 dias',
+    regra: 'Não abaixe os vidros nem limpe por dentro nos primeiros 7 dias.',
+    motivo: 'A cola ainda está secando. Névoa e pequenas bolhas de água nesse período são normais e somem com o sol.',
+  },
+  {
+    titulo: 'Limpeza',
+    regra: 'Pano de microfibra com água e detergente neutro.',
+    motivo: 'Amônia, álcool e esponja abrasiva atacam a película e deixam marcas que não saem.',
+  },
+  {
+    titulo: 'Vidro traseiro',
+    regra: 'Não raspe nem cole adesivo sobre os filamentos do desembaçador.',
+    motivo: 'Ao puxar o adesivo, a película e o filamento podem sair juntos.',
+  },
+];
+
 const MOVEL: Cuidado[] = [
   {
     titulo: 'Os primeiros 7 dias',
@@ -83,15 +102,15 @@ const MOVEL: Cuidado[] = [
 ];
 
 interface Props {
-  tipo: 'PPF' | 'NZWrap' | '';
+  tipo: TipoLinha | '';
   movel?: boolean;
   /** Aberto e com título (tela final); fechado, num acordeão (formulário). */
   aberto?: boolean;
 }
 
 export default function Cuidados({ tipo, movel = false, aberto = false }: Props) {
-  const lista = movel ? MOVEL : tipo === 'NZWrap' ? ENVELOPAMENTO : PPF;
-  const assunto = movel ? 'da proteção do seu item' : tipo === 'NZWrap' ? 'do envelopamento' : 'da proteção de pintura';
+  const lista = movel ? MOVEL : tipo === 'NZWrap' ? ENVELOPAMENTO : tipo === 'NZFilm' ? PELICULA : PPF;
+  const assunto = movel ? 'da proteção do seu item' : tipo === 'NZWrap' ? 'do envelopamento' : tipo === 'NZFilm' ? 'da película dos vidros' : 'da proteção de pintura';
 
   const itens = (
     <ul className={styles.cuidadosLista}>

@@ -39,8 +39,14 @@ export interface Mensagem {
 
 const urlCertificado = (codigo: string) => `${SITE}/validar-garantia?id=${encodeURIComponent(codigo)}`;
 const urlQr = (codigo: string) => `${SITE}/api/nz/garantia?op=qr&c=${encodeURIComponent(codigo)}`;
-const logoDaLinha = (g: Pick<Garantia, 'linha_escolhida'>) =>
-  `${SITE}/assets/email/${g.linha_escolhida === 'NZWrap' ? 'logo-nzwrap' : 'logo-nzppf'}.png`;
+const LOGOS: Record<string, { arquivo: string; largura: number; alt: string }> = {
+  NZWrap: { arquivo: 'logo-nzwrap', largura: 86, alt: 'NZWRAP' },
+  NZFilm: { arquivo: 'logo-nzfilm', largura: 79, alt: 'NZFILM' },
+};
+const logoDaLinha = (g: Pick<Garantia, 'linha_escolhida'>) => {
+  const l = LOGOS[g.linha_escolhida ?? ''] ?? { arquivo: 'logo-nzppf', largura: 89, alt: 'NZPPF' };
+  return { ...l, url: `${SITE}/assets/email/${l.arquivo}.png` };
+};
 
 // ------------------------------------------------------------------ peças
 
@@ -141,6 +147,13 @@ function cuidados(g: Garantia): [string, string][] {
       ['Fosco e acetinado', 'Nada de cera, polidor ou massa de polir — mancham o vinil.'],
     ];
   }
+  if (g.linha_escolhida === 'NZFilm') {
+    return [
+      ['Os primeiros 7 dias', 'Não abaixe os vidros nem limpe por dentro. Névoa e pequenas bolhas de água somem na secagem.'],
+      ['Limpeza', 'Microfibra com água e detergente neutro. Nada de amônia, álcool ou esponja abrasiva.'],
+      ['Vidro traseiro', 'Não raspe nem cole adesivo sobre os filamentos do desembaçador.'],
+    ];
+  }
   return [
     ['Os primeiros 7 dias', 'Não lave o carro. Bolhas de água nesse período são normais e somem com o sol.'],
     ['Lavagem', 'Shampoo neutro e nada de água de reuso, que risca como lixa.'],
@@ -158,6 +171,7 @@ export function emailCertificado(g: Garantia): Mensagem {
   const movel = g.tipo_servico === 'Movel/Eletro';
   const item = movel ? 'item' : 'veículo';
   const url = urlCertificado(g.codigo_autenticacao);
+  const logo = logoDaLinha(g);
 
   const corpo = `
 ${topo('Certificado de garantia')}
@@ -185,7 +199,7 @@ ${topo('Certificado de garantia')}
         <tr><td class="doc" style="padding:26px 26px 6px;">
           <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
             <td valign="top">
-              <img src="${logoDaLinha(g)}" width="${g.linha_escolhida === 'NZWrap' ? 86 : 89}" height="16" alt="${g.linha_escolhida === 'NZWrap' ? 'NZWRAP' : 'NZPPF'}" style="display:block;width:${g.linha_escolhida === 'NZWrap' ? 86 : 89}px;height:16px;border:0;outline:none;" />
+              <img src="${logo.url}" width="${logo.largura}" height="16" alt="${logo.alt}" style="display:block;width:${logo.largura}px;height:16px;border:0;outline:none;" />
               <div style="padding-top:10px;">${rotulo('Resumo da garantia')}</div>
             </td>
             <td valign="top" align="right" width="84">

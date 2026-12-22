@@ -4,7 +4,7 @@
 
 import Certificado, { type DadosCertificado } from '../Certificado';
 import { formatarCpfCnpj } from '../../../lib/documento';
-import { ehMovel, formatarDataISO, garantiaDoRascunho, nomeDeExibicao, produtoDoRascunho, textoDaCobertura, type Passo, type Rascunho } from '../../../lib/garantia';
+import { areasDoRascunho, ehMovel, formatarDataISO, garantiaDoRascunho, nomeDeExibicao, produtoDoRascunho, textoDaCobertura, type Passo, type Rascunho } from '../../../lib/garantia';
 import styles from './Registro.module.css';
 
 interface Props {
@@ -21,7 +21,7 @@ export default function Revisao({ r, previa, onAlterar }: Props) {
 
   const blocos: { passo: Passo; titulo: string; linhas: string[] }[] = [
     { passo: 'produto', titulo: 'Produto', linhas: [nomeDeExibicao(produtoDoRascunho(r)), `${anos} anos de garantia`] },
-    { passo: 'cobertura', titulo: 'Onde foi aplicado', linhas: [textoDaCobertura(r.servico, r.areas)] },
+    { passo: 'cobertura', titulo: 'Onde foi aplicado', linhas: [textoDaCobertura(r.servico, areasDoRascunho(r))] },
     {
       passo: 'veiculo',
       titulo: movel ? 'Item e aplicação' : 'Veículo e aplicação',

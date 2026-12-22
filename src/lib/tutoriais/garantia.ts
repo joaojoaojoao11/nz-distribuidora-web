@@ -15,6 +15,7 @@ const PRODUTOS = {
       tom: 'marca' as const,
       itens: ['Luxury: 12 anos', 'Prime: 10 anos', 'Flow: 7 anos', 'Core: 4 anos', 'Headlight (faróis): 10 anos', 'Windshield (para-brisa): 2 anos'],
     },
+    { titulo: 'NZFILM · película para vidros', icone: 'selo' as const, tom: 'info' as const, itens: ['Prism Ceramic: 12 anos', 'Carbon Sense: 10 anos', 'Escolha a tonalidade'] },
     { titulo: 'Envelopamento', icone: 'presente' as const, tom: 'info' as const, itens: ['Digite o vinil aplicado', 'O prazo aparece no cartão'] },
   ],
 };
@@ -47,13 +48,13 @@ export const TUTORIAIS_GARANTIA: Tutorial[] = [
       {
         titulo: 'O que foi aplicado',
         texto:
-          'Escolha a linha **NZPPF** (cada cartão mostra os anos de garantia) ou **Envelopamento**, digitando o vinil aplicado. Os anos não se digitam: saem da linha escolhida.',
+          'Escolha a linha **NZPPF** (cada cartão mostra os anos de garantia), a película de vidro **NZFILM** com a tonalidade, ou **Envelopamento**, digitando o vinil aplicado. Os anos não se digitam: saem da linha escolhida.',
         cena: PRODUTOS,
       },
       {
         titulo: 'Onde foi aplicado',
         texto:
-          '**Carro inteiro**, **parte do carro** (marque as peças; o botão **Kit frontal** marca capô, para-choque dianteiro, para-lamas, retrovisores e faróis) ou **móvel/eletrodoméstico**, só com NZPPF. Headlight e Windshield pulam este passo.',
+          '**Carro inteiro**, **parte do carro** (marque as peças; o botão **Kit frontal** marca capô, para-choque dianteiro, para-lamas, retrovisores e faróis) ou **móvel/eletrodoméstico**, só com NZPPF. Na **NZFILM**, são todos os vidros ou os vidros que você marcar. Headlight e Windshield pulam este passo.',
         cena: ONDE,
       },
       {
@@ -93,7 +94,7 @@ export const TUTORIAIS_GARANTIA: Tutorial[] = [
       {
         titulo: 'Produto e onde foi aplicado',
         texto:
-          'Escolha a linha **NZPPF** ou **Envelopamento** e onde foi aplicado: carro inteiro, parte do carro (com o atalho **Kit frontal**) ou móvel. Os anos de garantia saem da linha, não se digitam.',
+          'Escolha a linha **NZPPF**, a **NZFILM** (com a tonalidade) ou **Envelopamento** e onde foi aplicado: carro inteiro, parte do carro (com o atalho **Kit frontal**) ou móvel. Os anos de garantia saem da linha, não se digitam.',
         cena: PRODUTOS,
       },
       {

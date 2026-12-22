@@ -123,8 +123,8 @@ export default function WarrantyValidator() {
   return (
     <div className={styles.pagina}>
       <SEO
-        title="Validar Certificado de Garantia NZPPF"
-        description="Confira a autenticidade de um certificado de garantia NZPPF ou NZWRAP pelo código ou pelo QR do certificado."
+        title="Validar Certificado de Garantia NZPPF, NZFILM e NZWRAP"
+        description="Confira a autenticidade de um certificado de garantia NZPPF, NZFILM ou NZWRAP pelo código ou pelo QR do certificado."
         canonicalUrl="/validar-garantia"
       />
 

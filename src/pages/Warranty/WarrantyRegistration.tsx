@@ -33,6 +33,7 @@ import Protocolo from './registro/Protocolo';
 import Cuidados from './registro/Cuidados';
 import BarraDoPasso from './registro/BarraDoPasso';
 import {
+  areasDoRascunho,
   PASSOS,
   RASCUNHO_VAZIO,
   apagarRascunho,
@@ -65,12 +66,12 @@ const ETAPAS: { passo: Passo; rotulo: string }[] = [
   { passo: 'proprietario', rotulo: 'Proprietário' },
 ];
 
-function textosDoPasso(passo: Passo, movel: boolean): { titulo: string; sub: string } {
+function textosDoPasso(passo: Passo, movel: boolean, film: boolean): { titulo: string; sub: string } {
   switch (passo) {
     case 'produto':
       return { titulo: 'O que foi aplicado?', sub: 'Escolha a linha do material.' };
     case 'cobertura':
-      return { titulo: 'Onde foi aplicado?', sub: 'Carro inteiro, algumas peças ou um móvel.' };
+      return { titulo: 'Onde foi aplicado?', sub: film ? 'Todos os vidros ou só alguns.' : 'Carro inteiro, algumas peças ou um móvel.' };
     case 'veiculo':
       return movel
         ? { titulo: 'Item e aplicação', sub: 'O que recebeu a proteção, quando e por quem.' }
@@ -92,7 +93,7 @@ function previaDe(r: Rascunho): DadosCertificado {
     produto: produtoDoRascunho(r),
     linha: linha?.tipo ?? 'PPF',
     servico: r.servico,
-    areas: r.servico === 'Parcial' ? r.areas : [],
+    areas: areasDoRascunho(r),
     modelo: r.modelo.trim(),
     placa: r.placa.trim(),
     aplicador: r.aplicador.trim(),
@@ -211,25 +212,33 @@ export default function WarrantyRegistration() {
   const escolherLinha = (l: LinhaGarantia) => {
     const anterior = linhaPorId(r.linhaId);
     const patch: Partial<Rascunho> = { linhaId: l.id };
+    // Vidro e pintura não têm as mesmas peças: trocou de um para o outro, recomeça.
+    const trocouDePeca = (anterior?.tipo === 'NZFilm') !== (l.tipo === 'NZFilm');
     if (l.areasFixas) {
       patch.servico = 'Parcial';
       patch.areas = l.areasFixas;
-    } else if (anterior?.areasFixas || (l.tipo !== 'PPF' && r.servico === 'Movel/Eletro')) {
+    } else if (anterior?.areasFixas || trocouDePeca || (l.tipo !== 'PPF' && r.servico === 'Movel/Eletro')) {
       patch.servico = '';
       patch.areas = [];
     }
-    if (l.tipo === 'PPF') patch.material = '';
+    if (l.tipo === 'PPF' || (anterior && anterior.tipo !== l.tipo)) patch.material = '';
     mudar(patch);
     if (l.tipo === 'PPF') {
       // Faróis e para-brisa: a peça já está dita, pula o "onde".
       depois(() => ir(l.areasFixas ? 'veiculo' : 'cobertura'));
     } else {
+      const alvo = l.tipo === 'NZFilm' ? 'g-tons' : 'g-material';
       window.requestAnimationFrame(() => {
-        const el = document.getElementById('g-material');
+        const el = document.getElementById(alvo);
         el?.focus({ preventScroll: true });
         el?.scrollIntoView({ block: 'center', behavior: reduzir ? 'auto' : 'smooth' });
       });
     }
+  };
+
+  const escolherTom = (material: string) => {
+    mudar({ material });
+    depois(() => ir('cobertura'));
   };
 
   const escolherServico = (s: TipoServico) => {
@@ -292,10 +301,10 @@ export default function WarrantyRegistration() {
           ? null
           : { rotulo: passo === 'proprietario' ? 'Revisar' : 'Continuar', onClick: avancar };
 
-  const { titulo: tituloPasso, sub } = textosDoPasso(passo, movel);
+  const { titulo: tituloPasso, sub } = textosDoPasso(passo, movel, linha?.tipo === 'NZFilm');
   // Curto, para caber ao lado do botão numa tela de 360 px: "Luxury · 12 anos".
   const resumoBarra = linha
-    ? `${linha.tipo === 'PPF' ? linha.rotulo : r.material.trim() || linha.rotulo} · ${linha.garantiaAnos} anos`
+    ? `${linha.tipo === 'NZFilm' ? `${linha.rotulo} ${r.material}`.trim() : linha.tipo === 'PPF' ? linha.rotulo : r.material.trim() || linha.rotulo} · ${linha.garantiaAnos} anos`
     : 'Escolha o que foi aplicado';
   const rotuloPasso = passo === 'revisao' ? 'Revisão' : `Passo ${indice + 1} de 4`;
 
@@ -304,8 +313,8 @@ export default function WarrantyRegistration() {
   return (
     <div className={styles.pagina}>
       <SEO
-        title="Registro de Garantia NZPPF — Certificado Digital"
-        description="Registre a garantia da sua película NZPPF ou do envelopamento NZWRAP. A NZ confere o registro e envia o certificado por e-mail, com código único e QR para conferência pública."
+        title="Registro de Garantia NZPPF, NZFILM e NZWRAP — Certificado Digital"
+        description="Registre a garantia da sua película NZPPF, da película de vidro NZFILM ou do envelopamento NZWRAP. A NZ confere o registro e envia o certificado por e-mail, com código único e QR para conferência pública."
         canonicalUrl="/registro-garantia"
       />
 
@@ -372,7 +381,7 @@ export default function WarrantyRegistration() {
                 <p className={styles.passoSub}>{sub}</p>
 
                 <form noValidate onSubmit={(e) => e.preventDefault()} onKeyDown={teclaNoFormulario}>
-                  {passo === 'produto' && <PassoProduto {...props} onEscolher={escolherLinha} />}
+                  {passo === 'produto' && <PassoProduto {...props} onEscolher={escolherLinha} onTom={escolherTom} />}
                   {passo === 'cobertura' && <PassoCobertura {...props} onEscolher={escolherServico} />}
                   {passo === 'veiculo' && <PassoVeiculo {...props} aplicadorDaConta={aplicadorDaConta} />}
                   {passo === 'proprietario' && <PassoProprietario {...props} meusDados={meusDados} />}

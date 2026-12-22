@@ -3,7 +3,7 @@
 
 import { Car, Check, LayoutGrid, Sofa } from 'lucide-react';
 import DiagramaCarro from './DiagramaCarro';
-import { AREAS, KIT_FRONTAL, linhaPorId, type TipoServico } from '../../../lib/garantia';
+import { AREAS, KIT_FRONTAL, VIDROS, linhaPorId, type TipoServico } from '../../../lib/garantia';
 import type { PropsDoPasso } from './tipos';
 import styles from './Registro.module.css';
 
@@ -17,9 +17,16 @@ const OPCOES: { servico: TipoServico; nome: string; detalhe: string; Icone: type
   { servico: 'Movel/Eletro', nome: 'Móvel ou eletrodoméstico', detalhe: 'Bancadas, geladeiras, painéis', Icone: Sofa, soPpf: true },
 ];
 
+const OPCOES_FILM: typeof OPCOES = [
+  { servico: 'Total/Full', nome: 'Todos os vidros', detalhe: 'O carro completo', Icone: Car },
+  { servico: 'Parcial', nome: 'Alguns vidros', detalhe: 'Marque quais receberam a película', Icone: LayoutGrid },
+];
+
 export default function PassoCobertura({ r, mudar, erros, mostrar, onEscolher }: Props) {
-  const ppf = linhaPorId(r.linhaId)?.tipo === 'PPF';
-  const opcoes = OPCOES.filter((o) => !o.soPpf || ppf);
+  const tipo = linhaPorId(r.linhaId)?.tipo;
+  const film = tipo === 'NZFilm';
+  const opcoes = film ? OPCOES_FILM : OPCOES.filter((o) => !o.soPpf || tipo === 'PPF');
+  const areas: readonly string[] = film ? VIDROS : AREAS;
   const kitCompleto = KIT_FRONTAL.every((a) => r.areas.includes(a));
 
   const alternar = (area: string) =>
@@ -55,6 +62,12 @@ export default function PassoCobertura({ r, mudar, erros, mostrar, onEscolher }:
         })}
       </ul>
 
+      {film && (
+        <p className={styles.dicaVidros}>
+          Para-brisa e vidros laterais dianteiros pedem pelo menos 70% de passagem de luz (Contran, Resolução 960/2022).
+        </p>
+      )}
+
       {mostrar && erros.servico && (
         <p className={styles.erroCampo} role="alert">
           {erros.servico}
@@ -65,16 +78,18 @@ export default function PassoCobertura({ r, mudar, erros, mostrar, onEscolher }:
         <section className={styles.areas} aria-labelledby="titulo-areas">
           <div className={styles.areasTopo}>
             <h3 className={styles.areasTitulo} id="titulo-areas">
-              Quais peças?
+              {film ? 'Quais vidros?' : 'Quais peças?'}
             </h3>
-            <button type="button" className={kitCompleto ? `${styles.kit} ${styles.kitAtivo}` : styles.kit} aria-pressed={kitCompleto} onClick={alternarKit}>
-              Kit frontal
-            </button>
+            {!film && (
+              <button type="button" className={kitCompleto ? `${styles.kit} ${styles.kitAtivo}` : styles.kit} aria-pressed={kitCompleto} onClick={alternarKit}>
+                Kit frontal
+              </button>
+            )}
           </div>
-          <div className={styles.areasCorpo}>
-            <DiagramaCarro areas={r.areas} onAlternar={alternar} />
+          <div className={film ? undefined : styles.areasCorpo}>
+            {!film && <DiagramaCarro areas={r.areas} onAlternar={alternar} />}
             <ul className={styles.lista}>
-              {AREAS.map((area) => {
+              {areas.map((area) => {
                 const ativa = r.areas.includes(area);
                 return (
                   <li key={area}>

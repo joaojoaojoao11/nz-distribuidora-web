@@ -9,7 +9,7 @@
 // de @media print do módulo escondem a página e deixam só ela, em fundo branco.
 
 import { useEffect, useState } from 'react';
-import { LOGO_DA_LINHA, formatarDataISO, nomeDeExibicao, textoDaCobertura, urlDeValidacao, validaAte, type TipoLinha } from '../../lib/garantia';
+import { LOGO_DA_LINHA, NOME_DA_MARCA, formatarDataISO, nomeDeExibicao, textoDaCobertura, tipoDaLinha, urlDeValidacao, validaAte, type TipoLinha } from '../../lib/garantia';
 import styles from './Certificado.module.css';
 
 export interface DadosCertificado {
@@ -41,7 +41,7 @@ function Valor({ children }: { children: string }) {
 export default function Certificado({ dados, compacto = false, imprimivel = false }: Props) {
   const [qr, setQr] = useState<{ codigo: string; url: string } | null>(null);
   const movel = dados.servico === 'Movel/Eletro';
-  const tipo: TipoLinha = dados.linha === 'NZWrap' ? 'NZWrap' : 'PPF';
+  const tipo: TipoLinha = tipoDaLinha(dados.linha);
   const ate = validaAte(dados.data, dados.garantiaAnos);
   const codigo = dados.codigo ?? '';
 
@@ -73,7 +73,7 @@ export default function Certificado({ dados, compacto = false, imprimivel = fals
     <article className={classes} aria-label="Certificado de garantia">
       <header className={styles.topo}>
         <div>
-          <img src={LOGO_DA_LINHA[tipo]} alt={tipo === 'PPF' ? 'NZPPF' : 'NZWRAP'} className={styles.logo} />
+          <img src={LOGO_DA_LINHA[tipo]} alt={NOME_DA_MARCA[tipo]} className={styles.logo} />
           <p className={styles.tipo}>Certificado de garantia</p>
         </div>
         <div className={styles.seloBloco}>
